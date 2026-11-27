@@ -125,3 +125,31 @@ node scripts/test-converters.mjs      # 17 browser-based converters
 node scripts/test-heavy.mjs           # AI background removal + API converters
 node scripts/test-video.mjs           # 5 FFmpeg-based video converters
 ```
+
+---
+
+## Round 2 — making every tool rank in its own right (27 November 2026)
+
+The first round made the pages indexable; it did not give 28 of them anything unique to rank for. This round addressed that directly.
+
+| Finding | Fix | Evidence |
+|---|---|---|
+| 28/33 tool pages were generated from one template, sharing the same 4 FAQs, benefits and use cases | All 33 pages now have hand-written `ToolSeo` records in `src/lib/tool-seo.ts`; no shared FAQ block remains | `scripts/audit-content-uniqueness.mjs`: 37 checked URLs, 37 distinct FAQ sets, no title over 60 chars |
+| Format families competed for the same query | `primaryKeyword` + `related` fields assign one query per URL and explicit sibling links; `KEYWORD_MAP.md` documents the rules | `image-to-pdf` is the hub; format pages own exact queries; `/tools/mp4-to-mp3` is titled "Video to MP3" |
+| No topical hubs; breadcrumbs pointed at homepage anchors | Added `/tools/image`, `/tools/pdf`, `/tools/document`, `/tools/video`, `/tools/audio` with ItemList + FAQPage schema; homepage nav and all breadcrumbs now link to them | `sitemap.ts` contains 45 URLs including hubs and guides |
+| Title template appended the brand and truncated curated titles; H1 used a different keyword | Tool titles are absolute and ≤60 chars; H1 comes from the same `ToolSeo` record as the title | `scripts/verify-seo.mjs` output shows matched title/H1/keyword |
+| Same OG image for all tools | Per-tool `opengraph-image.tsx` (1200×630, static generated) | `/tools/jpg-to-webp/opengraph-image` returns `image/png` |
+| Duplicate "Related converters" block (server + client) | Removed the client block; one server-rendered block with keyword anchors and a hub link | `ToolPageClient.tsx` no longer imports `Link` or `getRelatedTools` |
+| No E-E-A-T detail or original guidance | About page now documents browser test suites and an editorial policy; Organization `sameAs` links to the real studio; 3 educational guides added under `/learn` | `about/page.tsx`, `src/lib/learn.ts` |
+| Render-blocking font stylesheet + client-side random particles on the homepage | Switched to `next/font/google` (self-hosted, preloaded) and made the homepage a server component with deterministic particles | `layout.tsx`, `app/page.tsx` |
+| Frozen content dates | `CONTENT_UPDATED_AT` drives sitemap, JSON-LD and article review dates | `src/lib/site.ts` |
+
+## Deployment and verification (27 November 2026)
+
+- Deployed to production: `https://fileforge-iota.vercel.app` (Vercel deployment `dpl_FkGHg7pzx8tpp33WhdNqzSsHKBeT`).
+- Added `INDEXNOW_KEY` to the Vercel project and ran `npm run indexnow`: Bing accepted all 45 sitemap URLs (HTTP 202, then 200 on the content update).
+- Submitted `/sitemap.xml` in Google Search Console: status **Success**, submitted 27 November 2026.
+- Search Console `Queries → Pages` (16 months): 170 impressions, 4 clicks, average position 68.9. Only `/tools/excel-to-pdf` (156 impressions), the homepage (14) and `/about` (1) have impressions — no cannibalisation detected. Top queries were "excel to pdf online", "online xls to pdf", "xls to pdf" and "convert excel to pdf online", so that page's title, H1, description, intro and FAQs were updated to include those variants and redeployed. See `KEYWORD_MAP.md`.
+- Live Lighthouse run against the deployed homepage: **Performance 94, Accessibility 94, Best Practices 100, SEO 100**; FCP/LCP 2.1s, CLS 0, TBT 70ms. The public PageSpeed Insights API returned 429 (shared quota), so Lighthouse was used instead.
+
+**Note:** an on-demand URL-inspection request in Search Console returned "Quota Exceeded" for the day. Sitemap submission and IndexNow already cover discovery; retry the inspection request tomorrow if you want a forced recrawl of the updated Excel page.

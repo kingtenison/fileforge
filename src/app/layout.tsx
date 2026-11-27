@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
+import { Outfit, Syne } from 'next/font/google';
 import './globals.css';
 import CursorGlow from '@/components/CursorGlow';
 import JsonLd from '@/components/JsonLd';
 import { SITE_NAME, SITE_TAGLINE, SITE_URL, siteUrl } from '@/lib/site';
 import { TOOLS } from '@/lib/tools';
+
+const syne = Syne({ subsets: ['latin'], variable: '--font-syne', display: 'swap' });
+const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -64,6 +68,7 @@ const organizationSchema = {
   url: SITE_URL,
   logo: siteUrl('/logo.png'),
   description: `${SITE_TAGLINE} — ${TOOLS.length} free conversion tools for images, PDFs, documents, video and audio.`,
+  sameAs: ['https://odarastudios.vercel.app/'],
   email: 'support@fileforge.app',
   contactPoint: {
     '@type': 'ContactPoint',
@@ -96,14 +101,8 @@ const softwareSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${syne.variable} ${outfit.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <Script
           src="https://pl29108204.profitablecpmratenetwork.com/32/fc/de/32fcde0219dfe1139b9e8dc5f18dadb9.js"
           strategy="lazyOnload"

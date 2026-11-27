@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
-import { siteUrl } from '@/lib/site';
+import { CONTENT_UPDATED_AT, siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — How FileForge Handles Your Files',
+  title: { absolute: 'Privacy Policy — FileForge' },
   description: 'FileForge processes images and PDFs locally in your browser. Other conversions are sent over HTTPS to third-party providers and are not stored by FileForge. Read our full privacy policy.',
   alternates: { canonical: '/privacy' },
 };
@@ -15,7 +15,7 @@ const schema = {
   name: 'FileForge Privacy Policy',
   url: siteUrl('/privacy'),
   description: 'How FileForge handles files, data, cookies and advertising.',
-  lastReviewed: '2026-11-24',
+  lastReviewed: CONTENT_UPDATED_AT,
 };
 
 export default function PrivacyPage() {

@@ -3,10 +3,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import JsonLd from '@/components/JsonLd';
 import { TOOLS } from '@/lib/tools';
-import { siteUrl } from '@/lib/site';
+import { CONTENT_UPDATED_AT, siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'About FileForge',
+  title: { absolute: 'About FileForge — Our Team & Testing Approach' },
   description:
     'Learn about FileForge — a free online file converter built for speed, privacy, and simplicity. Convert images, documents, video, and audio files without signup.',
   alternates: {
@@ -25,7 +25,7 @@ const aboutPageSchema = {
   name: 'About FileForge',
   description: `FileForge is a free online file converter with ${TOOLS.length} tools for images, PDFs, documents, video, and audio. Built for speed, privacy, and simplicity.`,
   url: siteUrl('/about'),
-  lastReviewed: '2026-11-24',
+  lastReviewed: CONTENT_UPDATED_AT,
   mainEntity: {
     '@type': 'Organization',
     name: 'FileForge',
@@ -86,7 +86,7 @@ export default function AboutPage() {
                   <li><strong>PDF:</strong> Image to PDF, PDF to image, merge, split and compress</li>
                   <li><strong>Documents:</strong> Word, Excel, PowerPoint, PDF, and plain text</li>
                   <li><strong>Video:</strong> MP4, AVI, MOV, MKV, WebM</li>
-                  <li><strong>Audio:</strong> MP3, WAV, AAC, OGG, FLAC</li>
+                  <li><strong>Audio:</strong> MP3, WAV, M4A, AAC, OGG, plus audio extraction from video</li>
                 </ul>
               </section>
 
@@ -146,6 +146,29 @@ export default function AboutPage() {
                 </p>
               </section>
 
+              <section className="mb-10">
+                <h2 className="font-heading font-semibold text-xl text-gray-800 mb-3">How we test our tools</h2>
+                <p className="text-gray-500 leading-relaxed mb-3">
+                  Every converter is exercised end to end in a real browser before it is published. The repository includes automated
+                  browser suites for the Canvas and PDF tools, the background remover, the API-backed document and audio tools, and
+                  the FFmpeg video converters. We check that a representative file converts and downloads correctly, and we re-run the
+                  suites after changing a conversion engine.
+                </p>
+                <p className="text-gray-500 leading-relaxed">
+                  Our format guides are written from the same hands-on checks and describe what the tools actually accept and output.
+                  Claims about file-size savings are presented as typical ranges, not guarantees, because results depend on the source file.
+                </p>
+              </section>
+
+              <section className="mb-10">
+                <h2 className="font-heading font-semibold text-xl text-gray-800 mb-3">Editorial policy</h2>
+                <p className="text-gray-500 leading-relaxed">
+                  This site is maintained by the FileForge team. Tool descriptions, FAQs and guides are reviewed together with the
+                  conversion code so the wording matches the current implementation. Content was last reviewed on {CONTENT_UPDATED_AT}.
+                  If you find an inaccuracy, email us at the address below and we will correct it.
+                </p>
+              </section>
+
               <section>
                 <h2 className="font-heading font-semibold text-xl text-gray-800 mb-3">Contact</h2>
                 <p className="text-gray-500 leading-relaxed">
@@ -169,6 +192,7 @@ export default function AboutPage() {
               <div className="flex items-center gap-6 text-xs text-gray-400">
                 <Link href="/about" className="hover:text-gray-700 transition-colors">About</Link>
                 <Link href="/privacy" className="hover:text-gray-700 transition-colors">Privacy</Link>
+                <Link href="/learn" className="hover:text-gray-700 transition-colors">Guides</Link>
                 <Link href="/#faq" className="hover:text-gray-700 transition-colors">FAQ</Link>
               </div>
               <div className="text-center md:text-right">

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --font-heading: 'Syne', sans-serif;
-  --font-body: 'Outfit', sans-serif;
+  --font-heading: var(--font-syne), 'Syne', sans-serif;
+  --font-body: var(--font-outfit), 'Outfit', sans-serif;
   --bg-primary: #f8f6f3;
   --bg-card: #ffffff;
   --border-subtle: rgba(0, 0, 0, 0.06);

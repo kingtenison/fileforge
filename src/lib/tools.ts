@@ -1,4 +1,5 @@
-import type { Tool, ToolEngine, ToolSeo } from './types';
+import type { Tool, ToolCategory, ToolEngine, ToolSeo } from './types';
+import { TOOL_SEO } from './tool-seo';
 
 export const toolColors: Record<string, { light: string; dark: string; gradient: string }> = {
   purple: { light: 'rgba(139, 92, 246, 0.3)', dark: '#7c3aed', gradient: 'linear-gradient(135deg, #8b5cf6, #7c3aed)' },
@@ -18,6 +19,108 @@ export const toolColors: Record<string, { light: string; dark: string; gradient:
 const IMAGE = '/api/convert';
 const DOCUMENT = '/api/convert/document';
 const MEDIA = '/api/convert/media';
+
+export interface CategoryInfo {
+  slug: ToolCategory;
+  name: string;
+  title: string;
+  description: string;
+  intro: string;
+  choose: string[];
+  faqs: { question: string; answer: string }[];
+}
+
+/** Category hubs: real landing pages for the head terms, not homepage anchors. */
+export const CATEGORIES: CategoryInfo[] = [
+  {
+    slug: 'image',
+    name: 'Image Converters',
+    title: 'Free Online Image Converter — Compress, Resize & Convert',
+    description: 'Compress, resize and convert JPG, PNG and WebP images online. All image tools run in your browser, so your photos are never uploaded.',
+    intro: 'FileForge image tools run entirely in your browser using the Canvas API and an on-device AI model. That means instant results, no upload queue and no copy of your photos on a server. Whether you need a smaller file, exact pixel dimensions, a modern format or a transparent background, there is a dedicated tool below.',
+    choose: [
+      'Need a smaller upload? Use Image Compress and set the quality slider.',
+      'Need exact dimensions for a social post or form? Use Image Resize.',
+      'Need a modern, lightweight website asset? Convert to WebP.',
+      'Need a cut-out or logo with no background? Use Background Eraser.',
+    ],
+    faqs: [
+      { question: 'Are image conversions really private?', answer: 'Yes. Every image tool on this page processes files locally in your browser. The image is never sent to a server.' },
+      { question: 'What is the maximum image size?', answer: 'Each file can be up to 50MB. Very large images may take a moment longer to decode in the browser.' },
+      { question: 'Which formats are supported?', answer: 'Inputs include JPG, JPEG, PNG, WebP and GIF. Outputs include JPG, PNG and WebP, plus PDF for the Image to PDF tool.' },
+    ],
+  },
+  {
+    slug: 'pdf',
+    name: 'PDF Converters',
+    title: 'Free Online PDF Converter — Merge, Split, Compress & Convert',
+    description: 'Merge, split, compress and convert PDFs online for free. Browser-based tools keep confidential documents on your device — no signup, no watermark.',
+    intro: 'PDF is the format most documents are shared in, and it is also the one people most often need to rearrange. FileForge uses PDF.js and pdf-lib to merge, split, compress and render PDF pages directly in your browser. Your document stays on your device throughout.',
+    choose: [
+      'Need one document from many? Merge PDF keeps every page in order.',
+      'Need only a few pages? Split PDF extracts a page or range.',
+      'Need to meet an attachment limit? Try Compress PDF first.',
+      'Need a page as an image? PDF to JPG or PDF to PNG exports it.',
+    ],
+    faqs: [
+      { question: 'Do PDF tools upload my document?', answer: 'No. Merging, splitting, compressing and page extraction all run locally in your browser.' },
+      { question: 'Can I merge different page sizes?', answer: 'Yes. Pages are appended in the order you add them and keep their original dimensions.' },
+      { question: 'Is there a page limit?', answer: 'There is no fixed page count. The practical limit is your device memory and the 50MB per-file size cap.' },
+    ],
+  },
+  {
+    slug: 'document',
+    name: 'Document Converters',
+    title: 'Free Online Document Converter — Word, Excel, PPT & PDF',
+    description: 'Convert Word, Excel, PowerPoint and text files to PDF, or PDF back to Word. Fast, secure conversion with no account and a 50MB file limit.',
+    intro: 'Document conversion needs to preserve layout, fonts and tables, so FileForge sends these files over HTTPS to a conversion provider rather than rebuilding them in the browser. Nothing is retained by FileForge after the job finishes. Text to PDF is the exception and runs locally.',
+    choose: [
+      'Sending a finished document? Word, Excel or PPT to PDF locks the layout.',
+      'Need to edit a PDF? PDF to Word returns an editable DOCX.',
+      'Have plain text? Text to PDF runs privately in your browser.',
+    ],
+    faqs: [
+      { question: 'Is formatting preserved?', answer: 'Layout, fonts, tables and images are preserved as closely as the source format allows. Complex documents may shift slightly.' },
+      { question: 'Are my documents stored?', answer: 'FileForge does not store your documents. Files are transferred over HTTPS to the conversion provider and are not retained by FileForge.' },
+      { question: 'What is the file size limit?', answer: '50MB per file. Split large documents before converting if you hit that limit.' },
+    ],
+  },
+  {
+    slug: 'video',
+    name: 'Video Converters',
+    title: 'Free Online Video Converter — MP4, WebM, MOV, AVI & MKV',
+    description: 'Convert MP4, WebM, AVI, MOV and MKV videos in your browser with FFmpeg. No upload, no watermark and no software to install.',
+    intro: 'Video conversion traditionally means uploading a large file to a server. FileForge instead runs FFmpeg as WebAssembly inside your browser. The first conversion downloads the engine (about 30MB) and caches it; after that, encoding happens locally with no upload.',
+    choose: [
+      'Need a file that plays everywhere? Convert to MP4 (H.264).',
+      'Need a smaller file for a website? Convert to WebM.',
+      'Have an old AVI or MOV? Convert it to a modern, widely supported format.',
+    ],
+    faqs: [
+      { question: 'Why does the first conversion take longer?', answer: 'The browser downloads the FFmpeg engine once, roughly 30MB. It is cached for later conversions on the same device.' },
+      { question: 'Is the video uploaded?', answer: 'No. Encoding happens in your browser. Your video never leaves your device.' },
+      { question: 'Which conversions are available?', answer: 'MP4 to WebM, WebM to MP4, AVI to MP4, MOV to MP4 and MKV to WebM.' },
+    ],
+  },
+  {
+    slug: 'audio',
+    name: 'Audio Converters',
+    title: 'Free Online Audio Converter — MP3, WAV, M4A, AAC & OGG',
+    description: 'Convert MP3, WAV, M4A, AAC and OGG audio online, or extract MP3 from video. Free, secure and limited to 50MB per file.',
+    intro: 'Audio files are encoded for different devices and platforms. FileForge converts between the common formats through a secure HTTPS conversion service and extracts audio from video with the same pipeline. Files are not retained by FileForge after conversion.',
+    choose: [
+      'Need maximum compatibility? Convert to MP3.',
+      'Need uncompressed audio for editing? Convert to WAV.',
+      'Have an Apple M4A file? Convert it to MP3 for other devices.',
+      'Want the soundtrack from a video? Use Video to MP3.',
+    ],
+    faqs: [
+      { question: 'Does conversion change sound quality?', answer: 'Lossy formats such as MP3 and AAC re-encode the audio, so some quality is lost. Converting to WAV preserves the decoded audio without further lossy compression.' },
+      { question: 'Can I extract audio from video?', answer: 'Yes. Video to MP3 accepts MP4, AVI, MOV, MKV and WebM files.' },
+      { question: 'Is there a file size limit?', answer: '50MB per file. Long recordings may exceed that limit.' },
+    ],
+  },
+];
 
 export const TOOLS: Tool[] = [
   // ── Image Converters (8) ──────────────────────────────────────────────
@@ -76,16 +179,6 @@ export const TOOLS: Tool[] = [
     description: 'Convert one or more JPG, PNG, WebP or GIF images into a single PDF document. Add photos in any order, then download a clean PDF — all in your browser.',
     icon: 'image-pdf', inputFormats: ['jpg', 'jpeg', 'png', 'webp', 'gif'], outputFormat: 'pdf',
     category: 'pdf', apiEndpoint: IMAGE, color: 'red', engine: 'images-to-pdf', multiFile: true, popular: true,
-    seo: {
-      title: 'Image to PDF Converter — Convert JPG, PNG & WebP to PDF',
-      description: 'Convert images to PDF free and instantly. Combine multiple JPG, PNG or WebP photos into one PDF in your browser. No upload, no watermark, no signup.',
-      intro: 'FileForge turns your images into a single PDF without uploading them. Add JPG, PNG, WebP or GIF files (up to 50MB each), reorder them, and download a ready-to-share PDF. Conversion runs locally with the Canvas API and pdf-lib, so your photos never leave your device.',
-      useCases: ['Scanning phone photos into one PDF document', 'Creating a photo album or portfolio PDF', 'Attaching several screenshots to one email', 'Building a printable image packet'],
-      faqs: [
-        { question: 'Can I combine multiple images into one PDF?', answer: 'Yes. Add as many JPG, PNG, WebP or GIF files as you need and they become pages in a single PDF, in the order you selected them.' },
-        { question: 'Will my images lose quality?', answer: 'PNG and WebP images are embedded losslessly. JPG images are embedded at their original quality, so the PDF matches the source image.' },
-      ],
-    },
   },
   {
     id: 'jpg-to-pdf', name: 'JPG to PDF', label: 'Convert',
@@ -110,11 +203,6 @@ export const TOOLS: Tool[] = [
     description: 'Extract any page from a PDF and save it as a high-quality JPG image. Choose the page number, convert locally, and download instantly.',
     icon: 'pdf-image', inputFormats: ['pdf'], outputFormat: 'jpg',
     category: 'pdf', apiEndpoint: IMAGE, color: 'pink', engine: 'pdf-to-image', option: 'page', popular: true,
-    seo: {
-      description: 'Convert a PDF page to JPG for free. Pick a page number and export it as a high-quality image — no watermark, no upload, no signup required.',
-      intro: 'FileForge renders a selected PDF page to a JPG image directly in your browser using PDF.js. Enter the page number, convert, and download. Your PDF is never uploaded, and there is no watermark on the result.',
-      useCases: ['Sharing a single PDF page as an image', 'Making a thumbnail from a document', 'Extracting a chart or diagram from a report'],
-    },
   },
   {
     id: 'pdf-to-png', name: 'PDF to PNG', label: 'Extract',
@@ -127,36 +215,18 @@ export const TOOLS: Tool[] = [
     description: 'Combine multiple PDF files into one document in a single click. Preserve page order and quality — entirely in your browser.',
     icon: 'pdf-merge', inputFormats: ['pdf'], outputFormat: 'pdf',
     category: 'pdf', apiEndpoint: IMAGE, color: 'indigo', engine: 'pdf-merge', multiFile: true, popular: true,
-    seo: {
-      description: 'Merge PDF files into one document for free. Combine as many PDFs as you like, keep their original quality, and download instantly. No upload, no signup.',
-      intro: 'FileForge merges PDF files client-side with pdf-lib. Add two or more PDFs, and every page is appended in order to one output document. Nothing is uploaded, so confidential files stay on your device.',
-      useCases: ['Joining scanned contract pages', 'Combining invoices into one statement', 'Assembling a multi-document application', 'Merging chapters of an ebook'],
-    },
   },
   {
     id: 'pdf-split', name: 'Split PDF', label: 'Extract',
     description: 'Extract selected pages from a PDF into a new file. Enter a page number or range such as 1-3 and download only what you need.',
     icon: 'pdf-split', inputFormats: ['pdf'], outputFormat: 'pdf',
     category: 'pdf', apiEndpoint: IMAGE, color: 'violet', engine: 'pdf-split', option: 'pages', popular: true,
-    seo: {
-      description: 'Split a PDF online for free. Extract one page or a page range into a new PDF file, locally in your browser. No upload, no watermark, no signup.',
-      intro: 'FileForge splits PDFs locally. Upload a PDF, enter a page number or range like "1-3" or "4,7-9", and download a new PDF containing only those pages. The source document is never uploaded.',
-      useCases: ['Sending only relevant pages of a contract', 'Extracting a chapter from a manual', 'Separating scanned pages', 'Sharing one page of a large report'],
-    },
   },
   {
     id: 'pdf-compress', name: 'Compress PDF', label: 'Shrink',
     description: 'Reduce PDF file size by rebuilding object streams and removing redundant data. Fast, private, browser-based PDF optimization.',
     icon: 'pdf-compress', inputFormats: ['pdf'], outputFormat: 'pdf',
     category: 'pdf', apiEndpoint: IMAGE, color: 'green', engine: 'pdf-compress', popular: true,
-    seo: {
-      description: 'Compress a PDF for free in your browser. Reduce file size by optimizing object streams and structure, with no upload and no watermark.',
-      intro: 'FileForge rewrites your PDF with compressed object streams and a leaner internal structure, which often reduces file size without changing the visible pages. Processing happens locally, so your document is never uploaded.',
-      useCases: ['Meeting an email attachment size limit', 'Uploading a PDF to a form with a file cap', 'Speeding up downloads on a website'],
-      faqs: [
-        { question: 'How much smaller will my PDF be?', answer: 'It depends on the file. PDFs that were saved without object streams usually shrink the most; already-optimized PDFs may change very little.' },
-      ],
-    },
   },
 
   // ── Document Converters (5) ───────────────────────────────────────────
@@ -275,9 +345,19 @@ export function getPopularTools(limit: number = 8): Tool[] {
 }
 
 export function getRelatedTools(tool: Tool, limit: number = 6): Tool[] {
+  const explicit = (getToolSeo(tool).related || [])
+    .map((id) => getToolById(id))
+    .filter((t): t is Tool => Boolean(t) && t!.id !== tool.id);
   const sameCategory = TOOLS.filter((t) => t.id !== tool.id && t.category === tool.category);
   const popularOthers = TOOLS.filter((t) => t.id !== tool.id && t.popular && t.category !== tool.category);
-  return [...sameCategory, ...popularOthers].slice(0, limit);
+  const seen = new Set<string>();
+  return [...explicit, ...sameCategory, ...popularOthers]
+    .filter((t) => {
+      if (seen.has(t.id)) return false;
+      seen.add(t.id);
+      return true;
+    })
+    .slice(0, limit);
 }
 
 const CLIENT_ENGINES: ToolEngine[] = ['image', 'remove-bg', 'images-to-pdf', 'pdf-to-image', 'pdf-merge', 'pdf-split', 'pdf-compress', 'image-resize', 'text-to-pdf'];
@@ -286,69 +366,41 @@ export function isClientSide(tool: Tool): boolean {
   return CLIENT_ENGINES.includes(tool.engine);
 }
 
-const USE_CASES: Record<string, string[]> = {
-  'image-compress': ['Uploading photos to websites with size limits', 'Speeding up page loads', 'Freeing up storage on your phone'],
-  'jpg-to-webp': ['Web optimization and Core Web Vitals', 'Product images for e-commerce', 'Faster-loading blog posts'],
-  'webp-to-jpg': ['Sharing on platforms that reject WebP', 'Editing in older design software', 'Emailing images to clients'],
-  'png-to-jpg': ['Reducing photo file sizes', 'Preparing images for social media', 'Converting screenshots for documents'],
-  'jpg-to-png': ['Logos and graphics needing transparency', 'Print-ready artwork', 'Images for further editing'],
-  'png-to-webp': ['Modern website assets', 'Smaller app bundles', 'Progressive web apps'],
-  'image-resize': ['Social media post dimensions', 'Website thumbnails', 'Passport and ID photo sizing'],
-  'background-eraser': ['Product photos', 'Profile pictures', 'Design and marketing assets'],
-  'pdf-to-word': ['Editing scanned contracts', 'Reusing report text', 'Updating forms and templates'],
-  'pdf-compress': ['Email attachment size limits', 'Upload portals with file caps', 'Faster document sharing'],
-  'txt-to-pdf': ['Turning notes into shareable documents', 'Creating simple invoices', 'Printing plain-text files'],
-  'word-to-pdf': ['Sending finalized documents', 'Job applications', 'Sharing reports that should not be edited'],
-  'excel-to-pdf': ['Sharing spreadsheets read-only', 'Printing tables and charts', 'Attaching financial reports'],
-  'ppt-to-pdf': ['Distributing presentations', 'Printing slide decks', 'Sharing on devices without PowerPoint'],
-  'mp4-to-mp3': ['Saving podcasts and lectures', 'Extracting music from videos', 'Listening offline'],
-  'm4a-to-mp3': ['Playing Apple Music files on any device', 'Car stereos and older mp3 players', 'Editing audio in software that only reads MP3'],
-};
-
 /**
- * Builds fact-dense, tool-specific copy used for on-page content and
- * FAQPage / HowTo structured data. Curated copy in `tool.seo` wins.
+ * Returns the hand-written, page-specific copy for a tool.
+ * Every tool in TOOLS has an entry in TOOL_SEO; the fallback only exists so a
+ * newly added tool can never silently inherit the same FAQs as 32 other pages.
  */
 export function getToolSeo(tool: Tool): ToolSeo {
+  const curated = TOOL_SEO[tool.id];
+  if (curated) return curated;
+
   const from = tool.inputFormats.map((f) => f.toUpperCase()).join('/');
   const to = tool.outputFormat.toUpperCase();
-  const exts = tool.inputFormats.map((f) => `.${f}`).join(', ');
   const local = isClientSide(tool) || tool.category === 'video';
-  const multi = Boolean(tool.multiFile);
-  const categoryName = tool.category.charAt(0).toUpperCase() + tool.category.slice(1);
-
-  const defaults: ToolSeo = {
-    title: `${tool.name} — Free Online ${from} to ${to} Converter`,
-    description: `${tool.description} Free, fast, and private — no signup required. Max file size 50MB. ${local ? 'Processed in your browser.' : 'Powered by a secure conversion API.'}`,
-    keywords: [tool.name.toLowerCase(), `${tool.inputFormats[0]} to ${tool.outputFormat}`, `${to.toLowerCase()} converter`, 'free online converter', `${categoryName.toLowerCase()} converter`],
-    intro: `FileForge's ${tool.name} tool converts ${from} files to ${to} for free, with no account or watermark. Accepted inputs are ${exts}, up to 50MB per file. ${local ? 'The conversion runs locally in your browser using web standards, so your files are never uploaded.' : 'Files are sent over HTTPS to our conversion provider and are not stored by FileForge.'}`,
-    steps: [
-      { name: multi ? 'Add your files' : 'Add your file', text: `Select ${exts} files (up to 50MB each${multi ? ', as many as you need' : ''}). You can also drag and drop.` },
-      { name: 'Convert', text: local ? 'FileForge processes the file in your browser — nothing is uploaded.' : 'FileForge sends the file through a secure conversion API and returns the result.' },
-      { name: 'Download', text: `Your ${to} file is ready immediately, with no watermark and no signup.` },
-    ],
-    benefits: [
-      { title: 'Free and unlimited', text: `Convert ${from} to ${to} as often as you like — no subscription, no trial, and no credit card.` },
-      { title: local ? 'Private by design' : 'Secure processing', text: local ? 'Your files stay on your device. Image and PDF conversions use browser APIs, not a server.' : 'Files are transferred over HTTPS and are not retained by FileForge after conversion.' },
-      { title: 'No software to install', text: 'FileForge works in any modern browser on Windows, macOS, Linux, Android, and iOS.' },
-      { title: 'No watermarks', text: `The downloaded ${to} file is clean and ready to use personally or commercially.` },
-    ],
-    faqs: [
-      { question: `Is ${tool.name} really free?`, answer: `Yes. FileForge's ${tool.name} tool is free to use with no registration, subscription, or hidden fees.` },
-      { question: `What is the maximum file size?`, answer: `Each file can be up to 50MB. For the best experience, keep total upload sizes reasonable.` },
-      { question: `Are my files uploaded or stored?`, answer: local ? `No. ${tool.name} runs entirely in your browser, so your files never leave your device.` : 'Files are sent over HTTPS to our conversion provider. FileForge does not store your files after conversion.' },
-      { question: `Which formats does ${tool.name} support?`, answer: `Input: ${exts}. Output: .${tool.outputFormat}.` },
-    ],
-    useCases: USE_CASES[tool.id] || [`Converting ${from} files for everyday use`, `Preparing ${to} files for sharing`, `Working without installing desktop software`],
-  };
 
   return {
-    ...defaults,
-    ...tool.seo,
-    keywords: tool.seo?.keywords || defaults.keywords,
-    steps: tool.seo?.steps || defaults.steps,
-    benefits: tool.seo?.benefits || defaults.benefits,
-    faqs: tool.seo?.faqs ? [...tool.seo.faqs, ...defaults.faqs].slice(0, 6) : defaults.faqs,
-    useCases: tool.seo?.useCases || defaults.useCases,
+    title: `${tool.name} — Free Online ${from} to ${to} Converter`,
+    h1: `Convert ${from} to ${to} Online`,
+    primaryKeyword: tool.name.toLowerCase(),
+    description: `${tool.description} Free, fast and private — no signup required.`,
+    keywords: [tool.name.toLowerCase(), `${from.toLowerCase()} to ${to.toLowerCase()}`],
+    intro: `FileForge's ${tool.name} tool converts ${from} files to ${to} for free, with no account or watermark. Max file size 50MB per file.`,
+    steps: [
+      { name: 'Add your file', text: `Choose a ${from} file to begin.` },
+      { name: 'Convert', text: local ? 'The conversion runs in your browser.' : 'The file is converted over a secure connection.' },
+      { name: 'Download', text: `Your ${to} file is ready with no watermark.` },
+    ],
+    benefits: [
+      { title: 'Free to use', text: 'No subscription or signup is required.' },
+      { title: local ? 'Private by design' : 'Secure processing', text: local ? 'Your file stays on your device.' : 'Your file is sent over HTTPS and is not retained by FileForge.' },
+      { title: 'No software to install', text: 'Works in any modern browser.' },
+    ],
+    faqs: [
+      { question: `How do I use ${tool.name}?`, answer: `Add your file, convert it, and download the ${to} result.` },
+      { question: `Is ${tool.name} free?`, answer: 'Yes. FileForge tools are free with no signup.' },
+    ],
+    useCases: [`Converting ${from} files for everyday use`, `Preparing ${to} files for sharing`],
+    detail: { title: `About ${tool.name}`, text: `FileForge converts ${from} files to ${to} without installing software.` },
   };
 }

@@ -1,6 +1,3 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import { getPopularTools, getToolsByCategory, TOOLS } from '@/lib/tools';
 import { ToolIcons } from '@/lib/tool-icons';
 import { getToolStyle } from '@/lib/tool-colors';
@@ -98,23 +95,20 @@ function ToolCard({ tool, index }: { tool: (typeof TOOLS)[number]; index: number
 /* ─── Sparks ─── */
 const sparkColors = ['rgba(6,182,212,0.5)', 'rgba(139,92,246,0.5)', 'rgba(236,72,153,0.5)', 'rgba(249,115,22,0.5)'];
 
-function generateParticles() {
-  return Array.from({ length: 15 }, (_, i) => ({
-    left: `${5 + Math.random() * 90}%`, top: `${55 + Math.random() * 40}%`,
-    background: sparkColors[i % sparkColors.length],
-    animationDelay: `${i * 0.6}s`, animationDuration: `${6 + Math.random() * 8}s`,
-    width: `${2 + Math.random() * 2.5}px`, height: `${2 + Math.random() * 2.5}px`,
-  }));
-}
+// Deterministic so the homepage can render as a server component with no
+// hydration-time state update and no layout shift from random particles.
+const SPARK_PARTICLES = Array.from({ length: 15 }, (_, i) => ({
+  left: `${5 + ((i * 37) % 90)}%`,
+  top: `${55 + ((i * 13) % 40)}%`,
+  background: sparkColors[i % sparkColors.length],
+  animationDelay: `${i * 0.6}s`,
+  animationDuration: `${6 + (i % 8)}s`,
+  width: `${2 + (i % 3) * 0.5}px`,
+  height: `${2 + (i % 3) * 0.5}px`,
+}));
 
 function Sparks() {
-  const [particles, setParticles] = useState<ReturnType<typeof generateParticles> | null>(null);
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setParticles(generateParticles());
-  }, []);
-  if (!particles) return null;
-  return <div className="spark-container" aria-hidden="true">{particles.map((p, i) => <div key={i} className="spark" style={p} />)}</div>;
+  return <div className="spark-container" aria-hidden="true">{SPARK_PARTICLES.map((p, i) => <div key={i} className="spark" style={p} />)}</div>;
 }
 
 /* ─── Stat Pill ─── */
@@ -214,11 +208,11 @@ export default function Home() {
         <div className="px-4 sm:px-6 lg:px-10 py-4 flex items-center justify-between max-w-7xl mx-auto">
           <Link href="/" className="font-heading font-bold text-xl text-gradient-super tracking-tight">FileForge</Link>
           <nav className="flex items-center gap-4 md:gap-7 text-xs md:text-sm" aria-label="Main navigation">
-            <Link href="#image-tools" className="text-gray-500 hover:text-gray-800 transition-colors font-medium">Images</Link>
-            <Link href="#pdf-tools" className="text-gray-500 hover:text-gray-800 transition-colors font-medium">PDF</Link>
-            <Link href="#document-tools" className="text-gray-500 hover:text-gray-800 transition-colors font-medium hidden sm:block">Documents</Link>
-            <Link href="#video-tools" className="text-gray-500 hover:text-gray-800 transition-colors font-medium hidden md:block">Video</Link>
-            <Link href="#audio-tools" className="text-gray-500 hover:text-gray-800 transition-colors font-medium hidden md:block">Audio</Link>
+            <Link href="/tools/image" className="text-gray-500 hover:text-gray-800 transition-colors font-medium">Images</Link>
+            <Link href="/tools/pdf" className="text-gray-500 hover:text-gray-800 transition-colors font-medium">PDF</Link>
+            <Link href="/tools/document" className="text-gray-500 hover:text-gray-800 transition-colors font-medium hidden sm:block">Documents</Link>
+            <Link href="/tools/video" className="text-gray-500 hover:text-gray-800 transition-colors font-medium hidden md:block">Video</Link>
+            <Link href="/tools/audio" className="text-gray-500 hover:text-gray-800 transition-colors font-medium hidden md:block">Audio</Link>
             <Link href="#faq" className="text-gray-500 hover:text-gray-800 transition-colors font-medium hidden lg:block">FAQ</Link>
           </nav>
         </div>
@@ -270,6 +264,9 @@ export default function Home() {
                 <p className="text-xs md:text-sm text-gray-500 truncate">{section.subtitle}</p>
               </div>
               <span className={`badge ${section.badgeClass} ml-auto flex-shrink-0`}>{section.badge}</span>
+              <Link href={`/tools/${section.category}`} className="flex-shrink-0 text-xs text-cyan-700 hover:underline font-medium">
+                View all &rarr;
+              </Link>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3 md:gap-4 max-w-7xl mx-auto">
               {tools.map((tool) => {
@@ -377,6 +374,7 @@ export default function Home() {
             <nav className="flex flex-wrap items-center justify-center gap-4 md:gap-6 text-xs text-gray-500" aria-label="Footer navigation">
               <Link href="/about" className="hover:text-gray-800">About</Link>
               <Link href="/privacy" className="hover:text-gray-800">Privacy</Link>
+              <Link href="/learn/webp-vs-jpg" className="hover:text-gray-800">Guides</Link>
               <Link href="#faq" className="hover:text-gray-800">FAQ</Link>
             </nav>
             <div className="text-center md:text-right">

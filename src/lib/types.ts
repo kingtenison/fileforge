@@ -36,7 +36,12 @@ export interface ToolFaq {
 }
 
 export interface ToolSeo {
+  /** Absolute <title>, written for the exact primary keyword (no brand suffix). */
   title: string;
+  /** H1 text. Kept separate from <title> so both carry the primary keyword. */
+  h1: string;
+  /** One query this page owns. Used for internal-link anchor text and audits. */
+  primaryKeyword: string;
   description: string;
   keywords: string[];
   intro: string;
@@ -44,6 +49,10 @@ export interface ToolSeo {
   benefits: { title: string; text: string }[];
   faqs: ToolFaq[];
   useCases: string[];
+  /** Unique format-specific paragraph; rendered as its own section. */
+  detail: { title: string; text: string };
+  /** Explicit sibling links for pages in a cannibalisation cluster. */
+  related?: string[];
 }
 
 export interface Tool {

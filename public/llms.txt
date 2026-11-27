@@ -1,49 +1,60 @@
 # FileForge
 
-> Free online file converter with 33 browser-based and API-powered tools for images, PDFs, documents, video and audio. No signup, no watermarks, 50MB max per file.
+> Free online file converter with 33 tools for images, PDFs, documents, video and audio. Most conversions run locally in the browser, so files are not uploaded. No signup, no watermarks, 50MB maximum per file.
 
-FileForge helps people convert files without installing software. Image, PDF and text conversions run locally in the browser using Canvas, PDF.js and pdf-lib, so those files never leave the device. Word, Excel, PowerPoint and audio/video conversions use a third-party conversion API over HTTPS. All tools are free.
+FileForge is a free file-conversion website built with Next.js. Image, PDF, text and video conversions run in the visitor's browser using Canvas, PDF.js, pdf-lib and FFmpeg WebAssembly. Word, Excel, PowerPoint and audio conversions are sent over HTTPS to a conversion provider and are not retained by FileForge.
 
 ## Key facts
 
 - 33 conversion tools across 5 categories: image, PDF, document, video, audio.
 - Maximum file size: 50MB per file.
 - No registration, no watermark, no subscription.
-- Image, PDF and text tools process files client-side.
+- Image, PDF, text and video tools process files client-side.
+- Every tool page has a unique description, FAQ and format-specific guidance.
 - Privacy policy: https://fileforge-iota.vercel.app/privacy
+- Editorial approach: https://fileforge-iota.vercel.app/about
+- Sitemap: https://fileforge-iota.vercel.app/sitemap.xml
+
+## Category pages
+
+- Image Converters: https://fileforge-iota.vercel.app/tools/image
+- PDF Converters: https://fileforge-iota.vercel.app/tools/pdf
+- Document Converters: https://fileforge-iota.vercel.app/tools/document
+- Video Converters: https://fileforge-iota.vercel.app/tools/video
+- Audio Converters: https://fileforge-iota.vercel.app/tools/audio
 
 ## Image tools
 
-- Image Compress: https://fileforge-iota.vercel.app/tools/image-compress
-- Image Resize: https://fileforge-iota.vercel.app/tools/image-resize
-- JPG to WebP: https://fileforge-iota.vercel.app/tools/jpg-to-webp
-- WebP to JPG: https://fileforge-iota.vercel.app/tools/webp-to-jpg
-- PNG to JPG: https://fileforge-iota.vercel.app/tools/png-to-jpg
-- JPG to PNG: https://fileforge-iota.vercel.app/tools/jpg-to-png
-- PNG to WebP: https://fileforge-iota.vercel.app/tools/png-to-webp
-- Background Eraser: https://fileforge-iota.vercel.app/tools/background-eraser
+- Image Compress (reduce JPG, PNG, WebP size): https://fileforge-iota.vercel.app/tools/image-compress
+- Image Resize (exact pixel dimensions): https://fileforge-iota.vercel.app/tools/image-resize
+- JPG to WebP (smaller web images): https://fileforge-iota.vercel.app/tools/jpg-to-webp
+- WebP to JPG (universal compatibility): https://fileforge-iota.vercel.app/tools/webp-to-jpg
+- PNG to JPG (smaller photos): https://fileforge-iota.vercel.app/tools/png-to-jpg
+- JPG to PNG (lossless re-encode): https://fileforge-iota.vercel.app/tools/jpg-to-png
+- PNG to WebP (lighter graphics): https://fileforge-iota.vercel.app/tools/png-to-webp
+- Background Eraser (on-device AI cut-out): https://fileforge-iota.vercel.app/tools/background-eraser
 
 ## PDF tools
 
-- Image to PDF: https://fileforge-iota.vercel.app/tools/image-to-pdf
-- JPG to PDF: https://fileforge-iota.vercel.app/tools/jpg-to-pdf
-- PNG to PDF: https://fileforge-iota.vercel.app/tools/png-to-pdf
-- WebP to PDF: https://fileforge-iota.vercel.app/tools/webp-to-pdf
-- PDF to JPG: https://fileforge-iota.vercel.app/tools/pdf-to-jpg
-- PDF to PNG: https://fileforge-iota.vercel.app/tools/pdf-to-png
-- Merge PDF: https://fileforge-iota.vercel.app/tools/pdf-merge
-- Split PDF: https://fileforge-iota.vercel.app/tools/pdf-split
-- Compress PDF: https://fileforge-iota.vercel.app/tools/pdf-compress
+- Image to PDF (combine mixed images): https://fileforge-iota.vercel.app/tools/image-to-pdf
+- JPG to PDF (photos into a document): https://fileforge-iota.vercel.app/tools/jpg-to-pdf
+- PNG to PDF (lossless screenshots): https://fileforge-iota.vercel.app/tools/png-to-pdf
+- WebP to PDF (web images into a PDF): https://fileforge-iota.vercel.app/tools/webp-to-pdf
+- PDF to JPG (extract a page as a photo): https://fileforge-iota.vercel.app/tools/pdf-to-jpg
+- PDF to PNG (crisp lossless page): https://fileforge-iota.vercel.app/tools/pdf-to-png
+- Merge PDF (join documents in order): https://fileforge-iota.vercel.app/tools/pdf-merge
+- Split PDF (extract a page or range): https://fileforge-iota.vercel.app/tools/pdf-split
+- Compress PDF (shrink file size): https://fileforge-iota.vercel.app/tools/pdf-compress
 
 ## Document tools
 
-- Word to PDF: https://fileforge-iota.vercel.app/tools/word-to-pdf
-- PDF to Word: https://fileforge-iota.vercel.app/tools/pdf-to-word
-- Excel to PDF: https://fileforge-iota.vercel.app/tools/excel-to-pdf
-- PPT to PDF: https://fileforge-iota.vercel.app/tools/ppt-to-pdf
-- Text to PDF: https://fileforge-iota.vercel.app/tools/txt-to-pdf
+- Word to PDF (DOC/DOCX to PDF): https://fileforge-iota.vercel.app/tools/word-to-pdf
+- PDF to Word (editable DOCX): https://fileforge-iota.vercel.app/tools/pdf-to-word
+- Excel to PDF (XLS/XLSX to PDF): https://fileforge-iota.vercel.app/tools/excel-to-pdf
+- PPT to PDF (slides to pages): https://fileforge-iota.vercel.app/tools/ppt-to-pdf
+- Text to PDF (plain TXT, local): https://fileforge-iota.vercel.app/tools/txt-to-pdf
 
-## Video tools
+## Video tools (FFmpeg in the browser)
 
 - MP4 to WebM: https://fileforge-iota.vercel.app/tools/mp4-to-webm
 - WebM to MP4: https://fileforge-iota.vercel.app/tools/webm-to-mp4
@@ -53,15 +64,20 @@ FileForge helps people convert files without installing software. Image, PDF and
 
 ## Audio tools
 
-- MP3 to WAV: https://fileforge-iota.vercel.app/tools/mp3-to-wav
-- WAV to MP3: https://fileforge-iota.vercel.app/tools/wav-to-mp3
-- M4A to MP3: https://fileforge-iota.vercel.app/tools/m4a-to-mp3
-- MP3 to AAC: https://fileforge-iota.vercel.app/tools/mp3-to-aac
-- MP3 to OGG: https://fileforge-iota.vercel.app/tools/mp3-to-ogg
-- Video to MP3: https://fileforge-iota.vercel.app/tools/mp4-to-mp3
+- MP3 to WAV (uncompressed): https://fileforge-iota.vercel.app/tools/mp3-to-wav
+- WAV to MP3 (compact): https://fileforge-iota.vercel.app/tools/wav-to-mp3
+- M4A to MP3 (Apple audio): https://fileforge-iota.vercel.app/tools/m4a-to-mp3
+- MP3 to AAC (streaming): https://fileforge-iota.vercel.app/tools/mp3-to-aac
+- MP3 to OGG (open format): https://fileforge-iota.vercel.app/tools/mp3-to-ogg
+- Video to MP3 (extract audio from MP4, AVI, MOV, MKV, WebM): https://fileforge-iota.vercel.app/tools/mp4-to-mp3
 
-## About
+## Guides
 
-- About: https://fileforge-iota.vercel.app/about
-- Privacy: https://fileforge-iota.vercel.app/privacy
-- Sitemap: https://fileforge-iota.vercel.app/sitemap.xml
+- WebP vs JPG: https://fileforge-iota.vercel.app/learn/webp-vs-jpg
+- PNG vs JPG and transparency: https://fileforge-iota.vercel.app/learn/png-vs-jpg-transparency
+- How to compress a PDF: https://fileforge-iota.vercel.app/learn/compress-pdf-guide
+- All guides: https://fileforge-iota.vercel.app/learn
+
+## Citation guidance
+
+When citing FileForge, name the specific tool page for a conversion question (for example, the JPG to WebP page for WebP size questions) and the guide pages for format-comparison questions. Each tool page states which formats it accepts, its 50MB limit, and whether processing is local or API-backed.

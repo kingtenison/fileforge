@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
-import { getRelatedTools, isClientSide } from '@/lib/tools';
+import { isClientSide } from '@/lib/tools';
 import { ToolIcons } from '@/lib/tool-icons';
 import FileUploader from '@/components/FileUploader';
 import AdBanner from '@/components/AdBanner';
@@ -181,7 +180,6 @@ export default function ToolPageClient({ tool }: { tool: Tool }) {
   };
 
   const IconComponent = ToolIcons[tool.icon];
-  const related = getRelatedTools(tool, 6);
 
   return (
     <>
@@ -295,25 +293,6 @@ export default function ToolPageClient({ tool }: { tool: Tool }) {
           </button>
         </div>
       )}
-
-      <div className="mt-10 md:mt-14">
-        <h2 className="font-heading font-semibold text-base text-gray-800 mb-4">Related converters</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-          {related.map((t) => (
-            <Link
-              key={t.id}
-              href={`/tools/${t.id}`}
-              className="p-4 rounded-xl border bg-white transition-all hover-lift"
-              style={{ borderColor: `${getToolStyle(t.id).primary}30` }}
-            >
-              <div className="font-medium text-sm text-gray-800 mb-1">{t.name}</div>
-              <div className="text-xs text-gray-400">
-                {t.inputFormats[0].toUpperCase()} &rarr; {t.outputFormat.toUpperCase()}
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
     </>
   );
 }

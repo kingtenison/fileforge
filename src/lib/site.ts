@@ -7,6 +7,9 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://fileforge-
 export const SITE_NAME = 'FileForge';
 export const SITE_TAGLINE = 'Free Online File Converter';
 
+/** Date the editorial content was last materially updated (sitemap + JSON-LD). */
+export const CONTENT_UPDATED_AT = '2026-11-27';
+
 export function siteUrl(path: string = ''): string {
   if (!path) return SITE_URL;
   return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;

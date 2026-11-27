@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getToolById, getToolSeo, getRelatedTools, isClientSide, TOOLS } from '@/lib/tools';
-import { siteUrl } from '@/lib/site';
+import { CONTENT_UPDATED_AT, siteUrl } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
 import ToolPageClient from './ToolPageClient';
 
@@ -21,7 +21,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonicalPath = `/tools/${tool.id}`;
 
   return {
-    title: seo.title,
+    // Absolute title: the root layout template would otherwise append the brand
+    // and push these keyword-focused titles past the SERP truncation point.
+    title: { absolute: seo.title },
     description: seo.description,
     keywords: seo.keywords,
     alternates: { canonical: canonicalPath },
@@ -31,13 +33,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url,
       type: 'website',
       siteName: 'FileForge',
-      images: [{ url: siteUrl('/og-image.png'), width: 1200, height: 630, alt: seo.title }],
     },
     twitter: {
       card: 'summary_large_image',
       title: seo.title,
       description: seo.description,
-      images: [siteUrl('/og-image.png')],
     },
   };
 }
@@ -68,7 +68,7 @@ export default async function ToolPage({ params }: PageProps) {
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Any (web browser)',
         description: seo.description,
-        dateModified: '2026-11-24',
+        dateModified: CONTENT_UPDATED_AT,
         browserRequirements: 'Requires JavaScript. Works in modern browsers.',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         featureList: [tool.description, ...seo.benefits.map((b) => b.title)],
@@ -99,7 +99,7 @@ export default async function ToolPage({ params }: PageProps) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl() },
-          { '@type': 'ListItem', position: 2, name: `${categoryLabel} Converters`, item: siteUrl(`/#${tool.category}-tools`) },
+          { '@type': 'ListItem', position: 2, name: `${categoryLabel} Converters`, item: siteUrl(`/tools/${tool.category}`) },
           { '@type': 'ListItem', position: 3, name: tool.name, item: url },
         ],
       },
@@ -119,7 +119,7 @@ export default async function ToolPage({ params }: PageProps) {
         <div className="px-4 sm:px-6 lg:px-10 py-4 flex items-center justify-between max-w-6xl mx-auto">
           <Link href="/" className="font-heading font-bold text-xl text-gradient-super tracking-tight">FileForge</Link>
           <nav className="flex items-center gap-5 text-sm" aria-label="Main navigation">
-            <Link href="/#image-tools" className="text-gray-500 hover:text-gray-800 transition-colors">Tools</Link>
+            <Link href={`/tools/${tool.category}`} className="text-gray-500 hover:text-gray-800 transition-colors">Tools</Link>
             <Link href="/about" className="text-gray-500 hover:text-gray-800 transition-colors">About</Link>
           </nav>
         </div>
@@ -130,7 +130,7 @@ export default async function ToolPage({ params }: PageProps) {
           <ol className="flex flex-wrap items-center gap-2 text-xs text-gray-400">
             <li><Link href="/" className="hover:text-gray-700">Home</Link></li>
             <li aria-hidden="true">&rsaquo;</li>
-            <li><Link href={`/#${tool.category}-tools`} className="hover:text-gray-700">{categoryLabel} Converters</Link></li>
+            <li><Link href={`/tools/${tool.category}`} className="hover:text-gray-700">{categoryLabel} Converters</Link></li>
             <li aria-hidden="true">&rsaquo;</li>
             <li className="text-gray-600 font-medium" aria-current="page">{tool.name}</li>
           </ol>
@@ -139,7 +139,7 @@ export default async function ToolPage({ params }: PageProps) {
         <article>
           <header className="mb-8">
             <h1 className="text-2xl md:text-4xl font-heading font-bold text-gray-900 mb-4">
-              {tool.name} — Convert {tool.inputFormats.map((f) => f.toUpperCase()).join('/')} to {tool.outputFormat.toUpperCase()} Free
+              {seo.h1}
             </h1>
             <p className="text-gray-600 leading-relaxed text-sm md:text-base">{seo.intro}</p>
             <div className="flex flex-wrap gap-2 mt-4 text-xs" aria-label="Tool facts">
@@ -189,6 +189,15 @@ export default async function ToolPage({ params }: PageProps) {
             </ul>
           </section>
 
+          <section className="mt-14" aria-labelledby="detail-heading">
+            <h2 id="detail-heading" className="font-heading font-semibold text-xl md:text-2xl text-gray-900 mb-4">
+              {seo.detail.title}
+            </h2>
+            <p className="text-sm md:text-base text-gray-600 leading-relaxed bg-white rounded-xl border border-gray-200 p-5">
+              {seo.detail.text}
+            </p>
+          </section>
+
           <section className="mt-14" id="faq" aria-labelledby="faq-heading">
             <h2 id="faq-heading" className="font-heading font-semibold text-xl md:text-2xl text-gray-900 mb-5">
               Frequently asked questions about {tool.name.toLowerCase()}
@@ -207,12 +216,15 @@ export default async function ToolPage({ params }: PageProps) {
           </section>
 
           <section className="mt-14" aria-labelledby="related-heading">
-            <h2 id="related-heading" className="font-heading font-semibold text-xl md:text-2xl text-gray-900 mb-5">More converters</h2>
+            <h2 id="related-heading" className="font-heading font-semibold text-xl md:text-2xl text-gray-900 mb-2">More converters</h2>
+            <p className="text-sm text-gray-500 mb-5">
+              Browse <Link href={`/tools/${tool.category}`} className="text-cyan-700 hover:underline">all {categoryLabel.toLowerCase()} converters</Link> or try a related conversion below.
+            </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {related.map((t) => (
                 <Link key={t.id} href={`/tools/${t.id}`} className="rounded-xl bg-white border border-gray-200 p-4 hover:border-cyan-300 transition-colors shadow-sm">
                   <div className="font-medium text-sm text-gray-800">{t.name}</div>
-                  <div className="text-xs text-gray-400 mt-1">{t.inputFormats[0].toUpperCase()} → {t.outputFormat.toUpperCase()}</div>
+                  <div className="text-xs text-cyan-700 mt-1">Convert {getToolSeo(t).primaryKeyword}</div>
                 </Link>
               ))}
             </div>
