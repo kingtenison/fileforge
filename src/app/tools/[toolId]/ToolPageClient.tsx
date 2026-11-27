@@ -96,7 +96,7 @@ function OptionControl({ tool, values, onChange, color }: {
   return null;
 }
 
-export default function ToolPageClient({ tool }: { tool: Tool }) {
+export default function ToolPageClient({ tool, description }: { tool: Tool; description: string }) {
   const [files, setFiles] = useState<File[]>([]);
   const [options, setOptions] = useState<Record<string, string | number>>(DEFAULT_OPTIONS);
   const [status, setStatus] = useState<ConversionStatus>('idle');
@@ -206,7 +206,7 @@ export default function ToolPageClient({ tool }: { tool: Tool }) {
               </div>
             </div>
           </div>
-          <p className="text-sm text-gray-600 leading-relaxed">{tool.description}</p>
+          <p className="text-sm text-gray-600 leading-relaxed">{description}</p>
         </div>
       </div>
 

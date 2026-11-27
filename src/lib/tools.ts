@@ -126,7 +126,7 @@ export const TOOLS: Tool[] = [
   // ── Image Converters (8) ──────────────────────────────────────────────
   {
     id: 'image-compress', name: 'Image Compress', label: 'Squeeze',
-    description: 'Reduce image file size by up to 80% while maintaining visual quality. Supports JPG, PNG, WebP, and GIF with adjustable compression levels — processed entirely in your browser.',
+    description: 'Reduce JPG, PNG and WebP file sizes with an adjustable quality setting. Compression runs entirely in your browser; the result is a JPG.',
     icon: 'compress', inputFormats: ['jpg', 'jpeg', 'png', 'webp', 'gif'], outputFormat: 'jpg',
     category: 'image', apiEndpoint: IMAGE, color: 'purple', engine: 'image', option: 'quality', popular: true,
   },
@@ -138,7 +138,7 @@ export const TOOLS: Tool[] = [
   },
   {
     id: 'jpg-to-webp', name: 'JPG to WebP', label: 'Compress',
-    description: 'Convert JPG images to WebP format for 25-34% smaller file sizes with identical quality. Ideal for web optimization and faster page loads. No server upload needed.',
+    description: 'Convert JPG images to WebP, a modern format that is typically smaller than JPG at similar visual quality. Ideal for web images. No server upload needed.',
     icon: 'jpg-webp', inputFormats: ['jpg', 'jpeg'], outputFormat: 'webp',
     category: 'image', apiEndpoint: IMAGE, color: 'orange', engine: 'image', popular: true,
   },
@@ -156,7 +156,7 @@ export const TOOLS: Tool[] = [
   },
   {
     id: 'jpg-to-png', name: 'JPG to PNG', label: 'Convert',
-    description: 'Convert JPG images to PNG format with lossless quality and transparency support. Perfect for graphics, logos, and images that need alpha channels. Client-side processing.',
+    description: 'Convert JPG images to PNG with a lossless re-encode, useful before editing or printing. JPG has no transparency to preserve. Client-side processing.',
     icon: 'jpg-png', inputFormats: ['jpg', 'jpeg'], outputFormat: 'png',
     category: 'image', apiEndpoint: IMAGE, color: 'green', engine: 'image',
   },
@@ -302,7 +302,7 @@ export const TOOLS: Tool[] = [
   },
   {
     id: 'wav-to-mp3', name: 'WAV to MP3', label: 'Compact',
-    description: 'Convert uncompressed WAV audio files to space-saving MP3 format with configurable bitrate. Reduces file size by up to 90%.',
+    description: 'Convert uncompressed WAV audio to space-saving MP3 for sharing and playback. MP3 is lossy, so keep the WAV as your editing master.',
     icon: 'audio-convert', inputFormats: ['wav'], outputFormat: 'mp3',
     category: 'audio', apiEndpoint: MEDIA, color: 'blue', engine: 'media',
   },
@@ -373,34 +373,10 @@ export function isClientSide(tool: Tool): boolean {
  */
 export function getToolSeo(tool: Tool): ToolSeo {
   const curated = TOOL_SEO[tool.id];
-  if (curated) return curated;
-
-  const from = tool.inputFormats.map((f) => f.toUpperCase()).join('/');
-  const to = tool.outputFormat.toUpperCase();
-  const local = isClientSide(tool) || tool.category === 'video';
-
-  return {
-    title: `${tool.name} — Free Online ${from} to ${to} Converter`,
-    h1: `Convert ${from} to ${to} Online`,
-    primaryKeyword: tool.name.toLowerCase(),
-    description: `${tool.description} Free, fast and private — no signup required.`,
-    keywords: [tool.name.toLowerCase(), `${from.toLowerCase()} to ${to.toLowerCase()}`],
-    intro: `FileForge's ${tool.name} tool converts ${from} files to ${to} for free, with no account or watermark. Max file size 50MB per file.`,
-    steps: [
-      { name: 'Add your file', text: `Choose a ${from} file to begin.` },
-      { name: 'Convert', text: local ? 'The conversion runs in your browser.' : 'The file is converted over a secure connection.' },
-      { name: 'Download', text: `Your ${to} file is ready with no watermark.` },
-    ],
-    benefits: [
-      { title: 'Free to use', text: 'No subscription or signup is required.' },
-      { title: local ? 'Private by design' : 'Secure processing', text: local ? 'Your file stays on your device.' : 'Your file is sent over HTTPS and is not retained by FileForge.' },
-      { title: 'No software to install', text: 'Works in any modern browser.' },
-    ],
-    faqs: [
-      { question: `How do I use ${tool.name}?`, answer: `Add your file, convert it, and download the ${to} result.` },
-      { question: `Is ${tool.name} free?`, answer: 'Yes. FileForge tools are free with no signup.' },
-    ],
-    useCases: [`Converting ${from} files for everyday use`, `Preparing ${to} files for sharing`],
-    detail: { title: `About ${tool.name}`, text: `FileForge converts ${from} files to ${to} without installing software.` },
-  };
+  if (!curated) {
+    throw new Error(
+      `Missing SEO record for tool "${tool.id}". Add one to src/lib/tool-seo.ts before publishing; template copy is not allowed.`,
+    );
+  }
+  return curated;
 }

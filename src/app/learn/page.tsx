@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import JsonLd from '@/components/JsonLd';
 import { LEARN_ARTICLES } from '@/lib/learn';
+import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: { absolute: 'FileForge Guides — File Format Help & Comparisons' },
@@ -9,8 +11,39 @@ export const metadata: Metadata = {
 };
 
 export default function LearnIndexPage() {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${siteUrl('/learn')}#page`,
+        name: 'FileForge Guides',
+        description: 'Format-choice and file-size guides written by the FileForge team.',
+        url: siteUrl('/learn'),
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: LEARN_ARTICLES.length,
+          itemListElement: LEARN_ARTICLES.map((article, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: article.title,
+            url: siteUrl(`/learn/${article.slug}`),
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl() },
+          { '@type': 'ListItem', position: 2, name: 'Guides', item: siteUrl('/learn') },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#f8f6f3] grid-mesh-bg relative overflow-hidden">
+      <JsonLd data={schema} />
       <header>
         <div className="px-4 sm:px-6 lg:px-10 py-4 flex items-center justify-between max-w-6xl mx-auto">
           <Link href="/" className="font-heading font-bold text-xl text-gradient-super tracking-tight">FileForge</Link>

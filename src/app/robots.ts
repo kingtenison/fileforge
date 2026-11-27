@@ -3,14 +3,9 @@ import { siteUrl } from '@/lib/site';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      { userAgent: '*', allow: '/', disallow: ['/api/', '/admin/'] },
-      { userAgent: 'GPTBot', allow: '/' },
-      { userAgent: 'CCBot', allow: '/' },
-      { userAgent: 'PerplexityBot', allow: '/' },
-      { userAgent: 'ClaudeBot', allow: '/' },
-      { userAgent: 'Google-Extended', allow: '/' },
-    ],
+    // One group for every crawler: named AI groups would shadow the shared
+    // /api/ disallow under robots.txt group-matching rules.
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/', '/admin/'] }],
     sitemap: siteUrl('/sitemap.xml'),
     host: siteUrl(),
   };

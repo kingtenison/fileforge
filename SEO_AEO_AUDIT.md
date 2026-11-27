@@ -153,3 +153,30 @@ The first round made the pages indexable; it did not give 28 of them anything un
 - Live Lighthouse run against the deployed homepage: **Performance 94, Accessibility 94, Best Practices 100, SEO 100**; FCP/LCP 2.1s, CLS 0, TBT 70ms. The public PageSpeed Insights API returned 429 (shared quota), so Lighthouse was used instead.
 
 **Note:** an on-demand URL-inspection request in Search Console returned "Quota Exceeded" for the day. Sitemap submission and IndexNow already cover discovery; retry the inspection request tomorrow if you want a forced recrawl of the updated Excel page.
+
+---
+
+## Round 3 — hostile audit remediation (27 November 2026)
+
+A separate adversarial review found 18 issues in the Round 2 work. Fixed in code:
+
+| Audit finding | Fix |
+|---|---|
+| JPG→PNG description claimed transparency support while its FAQ denied it; WAV→MP3 claimed configurable bitrate and "up to 90%" with no control or evidence | Removed those claims from `tools.ts`; tool pages now render `ToolSeo.description` as the single source of truth |
+| About claimed video used APIs that auto-delete files; privacy and code said video is local | Rewrote About and Privacy; named the actual providers (Convert.FAST, CloudConvert when configured); removed "enterprise-grade" and unsupported deletion promises |
+| Unused `api-config.ts` advertised Doc Converter Pro | Deleted the dead constants |
+| 26/33 H1s and 29/33 descriptions lacked the assigned keyword; the QA script never asserted it | Rewrote 31 records; `scripts/verify-seo.mjs` now asserts keyword in title/H1/description plus markdown alternate and per-tool OG alt — 33 pages, 0 failures |
+| `llms.txt` used plain text links, hardcoded the domain and had no markdown page versions | Replaced with a generated `/llms.txt` route using `[Title](URL)` links; added 33 static `/tools/<id>/page.md` endpoints and `rel="alternate" type="text/markdown"` |
+| Guides had no named author, no citations, identical dates and no tables | Added named author from the site owner (Person schema + byline), real source lists to every guide, comparison tables, and Article `citation` fields |
+| "Original data" was promised but never published | Added reproducible `scripts/benchmark-formats.mjs` and `/benchmarks`: measured PNG/JPG/WebP byte sizes with method, including the inconvenient result that WebP was larger than JPG on the noise-heavy sample |
+| Duplicate global `SoftwareApplication` + per-page `WebApplication`, fabricated HowTo name and `PT1M` | Removed the global app schema; tool page now references `#organization` and `#author`; HowTo name is generated from the actual formats; invented duration removed |
+| Hub breadcrumbs used the same URL twice; related anchors were keyword strings | Corrected breadcrumbs to Home → category; anchors now show tool name and format pair |
+| Mobile content still hidden with `hidden lg:block` / `hidden md:block` | Removed from tool cards and navigation |
+| Guides were orphaned; `/learn` had no CollectionPage schema | Added contextual guide links from tools and hubs, footer links everywhere, and CollectionPage + ItemList + BreadcrumbList to `/learn` |
+| AI-bot groups in robots.txt shadowed the shared `/api/` disallow; `Google-Extended` opted into training | Collapsed to a single `*` group with the disallow |
+| Hidden duplicate-content generator for future tools | `getToolSeo()` now throws if a tool has no SEO record |
+| Per-tool OG images shared one `alt` | Per-tool `og:image:alt` in metadata |
+| "Every converter tested" overstated document coverage; privacy date stuck at 24 Nov | About now states DOCX↔PDF verified and Excel/PPT unverified; privacy date uses the shared content date |
+| "No cannibalisation detected" was an invalid conclusion from 3 indexed URLs | Reworded in `KEYWORD_MAP.md` as insufficient data |
+
+**Not fixable in code (still open):** zero external backlinks in Search Console, 3 of 45 URLs indexed with last crawls from September/October, no field Core Web Vitals data, and the `vercel.app` subdomain. These require link acquisition, crawl time and a domain decision by the owner. The linked external studio case study still claims "zero server uploads" and should be corrected by its owner.

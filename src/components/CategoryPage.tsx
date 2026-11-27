@@ -53,8 +53,7 @@ export default function CategoryPage({ category }: { category: CategoryInfo }) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl() },
-          { '@type': 'ListItem', position: 2, name: 'Tools', item: siteUrl('/') },
-          { '@type': 'ListItem', position: 3, name: label, item: url },
+          { '@type': 'ListItem', position: 2, name: label, item: url },
         ],
       },
       {
@@ -114,7 +113,7 @@ export default function CategoryPage({ category }: { category: CategoryInfo }) {
                 >
                   <div className="font-heading font-semibold text-sm text-gray-900 mb-2">{tool.name}</div>
                   <p className="text-xs text-gray-500 leading-relaxed mb-3">{getToolSeo(tool).description}</p>
-                  <div className="text-xs text-cyan-700 font-medium">Convert {getToolSeo(tool).primaryKeyword} &rarr;</div>
+                  <div className="text-xs text-cyan-700 font-medium">{tool.inputFormats[0].toUpperCase()} &rarr; {tool.outputFormat.toUpperCase()} &rarr;</div>
                 </Link>
               ))}
             </div>
@@ -166,7 +165,7 @@ export default function CategoryPage({ category }: { category: CategoryInfo }) {
             <Link href="/" className="hover:text-gray-800">All tools</Link>
             <Link href="/about" className="hover:text-gray-800">About</Link>
             <Link href="/privacy" className="hover:text-gray-800">Privacy</Link>
-            <Link href="/learn/webp-vs-jpg" className="hover:text-gray-800">Guides</Link>
+            <Link href="/learn" className="hover:text-gray-800">Guides</Link>
           </nav>
           <p className="text-xs text-gray-400">© {new Date().getFullYear()} FileForge</p>
         </div>

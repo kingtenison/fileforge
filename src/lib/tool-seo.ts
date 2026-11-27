@@ -8,10 +8,10 @@ import type { ToolSeo } from './types';
  */
 export const TOOL_SEO: Record<string, ToolSeo> = {
   'image-compress': {
-    title: 'Compress Images Online — Free JPG, PNG & WebP',
-    h1: 'Compress Images Online Without Losing Detail',
+    title: 'Image Compress Online — Free JPG, PNG & WebP',
+    h1: 'Image Compress Online — Reduce JPG, PNG & WebP Size',
     primaryKeyword: 'image compress',
-    description: 'Reduce JPG, PNG and WebP file sizes in your browser. Move the quality slider, download a smaller image, and keep every photo on your device.',
+    description: 'Image compress for JPG, PNG and WebP in your browser. Move the quality slider, download a smaller image, and keep every photo on your device.',
     keywords: ['image compress', 'compress image online', 'reduce image size', 'jpg compressor', 'image size reducer'],
     intro: 'FileForge compresses images locally with the Canvas API, so the photo you choose never leaves your device. Move the quality slider until the preview looks right, then download a smaller JPG. There is no queue, no account and no watermark on the result.',
     steps: [
@@ -36,10 +36,10 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
   },
 
   'image-resize': {
-    title: 'Resize Images Online — Exact Pixel Dimensions',
-    h1: 'Resize Images to Exact Pixel Dimensions',
+    title: 'Image Resize Online — Exact Pixel Dimensions',
+    h1: 'Image Resize to Exact Pixel Dimensions Online',
     primaryKeyword: 'image resize',
-    description: 'Set an exact width and height in pixels for social posts, forms and thumbnails. Fast, private resizing that runs entirely in your browser.',
+    description: 'Image resize to exact pixel width and height for social posts, forms and thumbnails. Fast, private and processed in your browser.',
     keywords: ['image resize', 'resize image online', 'change image dimensions', 'pixel resizer', 'photo resizer'],
     intro: 'FileForge resizes images to the pixel dimensions you enter, with no cropping guesswork and no upload. enter a width and height, add your file, and download a JPG at exactly that size. All processing happens locally in your browser.',
     steps: [
@@ -67,7 +67,7 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
     title: 'JPG to WebP Converter — Free & Private',
     h1: 'Convert JPG to WebP Online — Smaller, Faster Images',
     primaryKeyword: 'jpg to webp',
-    description: 'Convert JPG photos to WebP for roughly 25–35% smaller files at similar quality. Runs in your browser with no upload, signup or watermark.',
+    description: 'JPG to WebP conversion in your browser. WebP is typically smaller than JPG at similar visual quality, with no upload or watermark.',
     keywords: ['jpg to webp', 'convert jpg to webp', 'jpeg to webp', 'webp converter', 'image to webp'],
     intro: 'WebP keeps the look of a JPG in fewer bytes, which makes it the format of choice for modern websites. FileForge converts your JPG locally in the browser using Canvas, so the original photo is never uploaded. The result is a WebP file you can use immediately.',
     steps: [
@@ -89,13 +89,14 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
     useCases: ['E-commerce product images', 'Blog and landing-page photos', 'Reducing bandwidth on mobile sites'],
     detail: { title: 'When WebP is worth it', text: 'WebP shines when an image is downloaded many times. For a single email attachment, universal JPG compatibility may matter more than the saved kilobytes.' },
     related: ['webp-to-jpg', 'image-compress', 'png-to-webp'],
+    learn: 'webp-vs-jpg',
   },
 
   'webp-to-jpg': {
     title: 'WebP to JPG Converter — Free & Instant',
     h1: 'Convert WebP to JPG for Universal Compatibility',
     primaryKeyword: 'webp to jpg',
-    description: 'Turn WebP images into widely compatible JPG files in your browser. No upload, no signup and no watermark — just a clean, shareable photo.',
+    description: 'WebP to JPG conversion in your browser for universal compatibility. No upload, no signup and no watermark — just a clean, shareable photo.',
     keywords: ['webp to jpg', 'convert webp to jpg', 'webp to jpeg', 'webp converter', 'image to jpg'],
     intro: 'WebP is efficient, but not every recipient can open it. FileForge converts WebP files to JPG locally with Canvas, producing a photo that works in older editors, email clients and social platforms. Your image is never uploaded.',
     steps: [
@@ -117,13 +118,14 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
     useCases: ['Emailing an image to a client', 'Uploading to a platform that rejects WebP', 'Importing into older design software'],
     detail: { title: 'Compatibility first', text: 'If the destination is a modern website you control, keeping WebP saves bandwidth. If it is a person or an unknown system, JPG is the safer delivery format.' },
     related: ['jpg-to-webp', 'webp-to-pdf', 'image-compress'],
+    learn: 'webp-vs-jpg',
   },
 
   'png-to-jpg': {
     title: 'PNG to JPG Converter — Free & Private',
     h1: 'Convert PNG to JPG to Reduce File Size',
     primaryKeyword: 'png to jpg',
-    description: 'Convert PNG images to smaller JPG files in your browser. Choose a quality level, flatten transparency cleanly, and download with no watermark.',
+    description: 'PNG to JPG conversion in your browser. Choose a quality level, flatten transparency cleanly, and download with no watermark.',
     keywords: ['png to jpg', 'convert png to jpg', 'png to jpeg', 'png compressor', 'image to jpg'],
     intro: 'PNG is excellent for sharp graphics but often too large for a photo. FileForge converts PNG to JPG locally, applying the quality you choose and flattening any transparent pixels before encoding. Nothing is uploaded and the download carries no watermark.',
     steps: [
@@ -145,13 +147,14 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
     useCases: ['Preparing screenshots for a document', 'Reducing photo attachments', 'Publishing images on a size-limited site'],
     detail: { title: 'When to keep PNG', text: 'Keep PNG for logos, icons and images with sharp edges or transparency. Convert to JPG for photographs and when file size matters more than exact pixels.' },
     related: ['jpg-to-png', 'image-compress', 'png-to-pdf'],
+    learn: 'png-vs-jpg-transparency',
   },
 
   'jpg-to-png': {
     title: 'JPG to PNG Converter — Lossless & Free',
     h1: 'Convert JPG to PNG Without Further Quality Loss',
     primaryKeyword: 'jpg to png',
-    description: 'Convert JPG photos to PNG in your browser. A lossless re-encode that is ideal for editing, print and graphics work — no upload and no signup.',
+    description: 'JPG to PNG conversion in your browser. A lossless re-encode that is ideal for editing and print — no upload and no signup.',
     keywords: ['jpg to png', 'convert jpg to png', 'jpeg to png', 'image to png', 'png converter'],
     intro: 'Sometimes you need a PNG container rather than a smaller file. FileForge converts JPG to PNG locally, re-encoding the pixels without adding any further lossy compression. It is useful before editing, printing or placing a photo into a design workflow.',
     steps: [
@@ -179,7 +182,7 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
     title: 'PNG to WebP Converter — Smaller Images',
     h1: 'Convert PNG to WebP for Modern Websites',
     primaryKeyword: 'png to webp',
-    description: 'Convert PNG graphics and screenshots to WebP in your browser. Keep crisp detail while cutting file size — no upload, no signup and no watermark.',
+    description: 'PNG to WebP conversion in your browser. Keep crisp detail while cutting file size — no upload, no signup and no watermark.',
     keywords: ['png to webp', 'convert png to webp', 'png to webp online', 'image to webp', 'webp image'],
     intro: 'WebP can store both lossless and lossy images, which makes it a good destination for PNG graphics that need to load quickly. FileForge converts your PNG locally using Canvas, preserving sharp lines while reducing the bytes sent to visitors. Your file is never uploaded.',
     steps: [
@@ -205,9 +208,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'background-eraser': {
     title: 'Background Remover — Free Online, In Your Browser',
-    h1: 'Remove Image Backgrounds in Your Browser',
+    h1: 'Background Remover — Erase Image Backgrounds in Your Browser',
     primaryKeyword: 'background remover',
-    description: 'Erase image backgrounds automatically with an on-device AI model. Output a transparent PNG without uploading your photo or installing software.',
+    description: 'Background remover using an on-device AI model. Output a transparent PNG without uploading your photo or installing software.',
     keywords: ['background remover', 'remove background from image', 'background eraser', 'transparent png maker', 'cut out image'],
     intro: 'FileForge runs a small on-device AI model to separate the subject from its background. The model downloads once, then the cut-out happens locally in your browser. The result is a transparent PNG you can drop into a design, catalogue or profile picture.',
     steps: [
@@ -233,9 +236,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'image-to-pdf': {
     title: 'Image to PDF Converter — Combine Photos Free',
-    h1: 'Convert Images to PDF — Combine Photos in Order',
+    h1: 'Image to PDF Converter — Combine Photos in Order',
     primaryKeyword: 'image to pdf',
-    description: 'Combine JPG, PNG, WebP or GIF images into one PDF in your browser. Reorder pages, keep quality and download without uploading a single photo.',
+    description: 'Image to PDF conversion in your browser. Combine JPG, PNG, WebP or GIF photos into one document, privately and with no watermark.',
     keywords: ['image to pdf', 'convert images to pdf', 'photos to pdf', 'jpg png to pdf', 'picture to pdf'],
     intro: 'FileForge turns several images into a single PDF document without uploading them. Add JPG, PNG, WebP or GIF files, put them in the order you want, and download the result. Each image becomes a page, assembled locally with pdf-lib.',
     steps: [
@@ -261,9 +264,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'jpg-to-pdf': {
     title: 'JPG to PDF Converter — Free, No Watermark',
-    h1: 'Convert JPG Photos to a PDF Document',
+    h1: 'JPG to PDF Converter — Photos into One Document',
     primaryKeyword: 'jpg to pdf',
-    description: 'Turn one or more JPG photos into a PDF in your browser. No upload, no watermark and no signup — just a clean document ready to share.',
+    description: 'JPG to PDF conversion in your browser. Turn one or more JPG photos into a clean document with no upload or watermark.',
     keywords: ['jpg to pdf', 'convert jpg to pdf', 'jpeg to pdf', 'photos to pdf', 'image to pdf'],
     intro: 'JPG is the format most cameras and phones produce, and PDF is the format most offices expect. FileForge bridges the two locally: add one or several JPG files and they become pages in a single PDF, without the images ever leaving your device.',
     steps: [
@@ -289,9 +292,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'png-to-pdf': {
     title: 'PNG to PDF Converter — Keep Lossless Quality',
-    h1: 'Convert PNG Images to PDF Without Quality Loss',
+    h1: 'PNG to PDF Converter Without Quality Loss',
     primaryKeyword: 'png to pdf',
-    description: 'Convert PNG screenshots and graphics to a PDF in your browser. Lossless quality, multiple images per document and no upload or watermark.',
+    description: 'PNG to PDF conversion in your browser. Keep lossless quality and transparency handling, with multiple images per document.',
     keywords: ['png to pdf', 'convert png to pdf', 'image to pdf', 'screenshot to pdf', 'png document'],
     intro: 'PNG keeps crisp text and exact colours, which makes it the right source for screenshots, diagrams and scans with fine detail. FileForge places your PNG files into a PDF locally, preserving that lossless quality page by page. No image is uploaded.',
     steps: [
@@ -317,9 +320,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'webp-to-pdf': {
     title: 'WebP to PDF Converter — Free & Private',
-    h1: 'Convert WebP Images to a PDF Document',
+    h1: 'WebP to PDF Converter — Web Images into a PDF',
     primaryKeyword: 'webp to pdf',
-    description: 'Turn WebP images into a universally readable PDF in your browser. Combine multiple files, keep them private, and download with no watermark.',
+    description: 'WebP to PDF conversion in your browser. Combine multiple WebP images into one readable document, privately and with no watermark.',
     keywords: ['webp to pdf', 'convert webp to pdf', 'image to pdf', 'webp document', 'picture to pdf'],
     intro: 'WebP is efficient on the web but not every document workflow accepts it. FileForge converts your WebP images into a PDF locally, combining several files into one document without uploading them.',
     steps: [
@@ -345,9 +348,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'pdf-to-jpg': {
     title: 'PDF to JPG Converter — Extract a Page Free',
-    h1: 'Convert a PDF Page to a JPG Image',
+    h1: 'PDF to JPG Converter — Extract a Page',
     primaryKeyword: 'pdf to jpg',
-    description: 'Extract any PDF page as a high-quality JPG in your browser. Pick a page number, download instantly, and keep the document on your device.',
+    description: 'PDF to JPG conversion in your browser. Extract a page as a high-quality image with no watermark, upload or signup.',
     keywords: ['pdf to jpg', 'convert pdf to jpg', 'pdf page to image', 'extract image from pdf', 'pdf to image'],
     intro: 'Sometimes you need one page as a picture rather than another PDF. FileForge renders the page you choose with PDF.js and writes it as a JPG directly in your browser. The source document is never uploaded.',
     steps: [
@@ -373,9 +376,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'pdf-to-png': {
     title: 'PDF to PNG Converter — Lossless Page Export',
-    h1: 'Export a PDF Page as a Lossless PNG',
+    h1: 'PDF to PNG Converter — Lossless Page Export',
     primaryKeyword: 'pdf to png',
-    description: 'Render any PDF page to a crisp PNG in your browser. Ideal for screenshots, diagrams and text-heavy pages — no upload, no watermark.',
+    description: 'PDF to PNG conversion in your browser. Export a page as a crisp, lossless image suitable for slides and documentation.',
     keywords: ['pdf to png', 'convert pdf to png', 'pdf page to png', 'extract png from pdf', 'pdf to image'],
     intro: 'When a PDF page contains small text, thin lines or a diagram, a lossless image is the safer choice. FileForge renders the selected page with PDF.js and outputs a PNG entirely in your browser, leaving the original document on your device.',
     steps: [
@@ -403,7 +406,7 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
     title: 'Merge PDF Files Online — Free & Private',
     h1: 'Merge PDF Files Into One Document',
     primaryKeyword: 'merge pdf',
-    description: 'Combine multiple PDFs into one document in your browser. Keep page order and original quality — no upload, signup or watermark.',
+    description: 'Merge PDF files into one document in your browser. Keep page order and original quality — no upload, signup or watermark.',
     keywords: ['merge pdf', 'combine pdf files', 'pdf merger', 'join pdf', 'pdf combine online'],
     intro: 'FileForge joins PDF files locally with pdf-lib. Add two or more documents, and every page is appended in order to one output file. Nothing is uploaded, which makes this suitable for contracts and other confidential paperwork.',
     steps: [
@@ -429,9 +432,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'pdf-split': {
     title: 'Split PDF Online — Extract Pages Free',
-    h1: 'Split a PDF and Extract Only the Pages You Need',
+    h1: 'Split PDF — Extract Only the Pages You Need',
     primaryKeyword: 'split pdf',
-    description: 'Extract one page or a page range into a new PDF in your browser. Send only what matters, with no upload, watermark or signup.',
+    description: 'Split PDF online in your browser. Extract one page or a page range into a new file, with no upload, watermark or signup.',
     keywords: ['split pdf', 'extract pdf pages', 'pdf splitter', 'separate pdf pages', 'pdf page extractor'],
     intro: 'FileForge splits PDFs locally. Enter a page number or a range such as 1-3 or 4,7-9 and the tool writes a new PDF containing only those pages. The source document never leaves your device.',
     steps: [
@@ -457,9 +460,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'pdf-compress': {
     title: 'Compress PDF Online — Free & Private',
-    h1: 'Compress a PDF Without Blurring the Pages',
+    h1: 'Compress PDF Without Blurring the Pages',
     primaryKeyword: 'compress pdf',
-    description: 'Shrink a PDF in your browser by rewriting object streams and removing redundancy. No upload, no watermark and no signup required.',
+    description: 'Compress PDF online in your browser by rewriting object streams and removing redundancy. No upload, no watermark and no signup.',
     keywords: ['compress pdf', 'reduce pdf size', 'pdf compressor', 'shrink pdf', 'pdf size reducer'],
     intro: 'FileForge rewrites your PDF with compressed object streams and a leaner internal structure, which often reduces file size without changing the visible pages. The work happens locally in your browser, so a confidential document is never uploaded.',
     steps: [
@@ -481,13 +484,14 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
     useCases: ['Meeting an email attachment cap', 'Uploading to a form with a file limit', 'Speeding up document downloads'],
     detail: { title: 'When compression is not enough', text: 'For scan-heavy PDFs, split out the pages you need or accept that image re-encoding is required for a large reduction.' },
     related: ['pdf-split', 'pdf-merge', 'image-compress'],
+    learn: 'compress-pdf-guide',
   },
 
   'word-to-pdf': {
     title: 'Word to PDF Converter — Free & Secure',
-    h1: 'Convert Word DOC or DOCX to PDF Online',
+    h1: 'Word to PDF Converter — DOC and DOCX Online',
     primaryKeyword: 'word to pdf',
-    description: 'Convert Word DOC and DOCX files to PDF with layout and fonts preserved. Secure HTTPS processing, no account and a 50MB file limit.',
+    description: 'Word to PDF conversion with layout and fonts preserved. Secure processing, no account and a 50MB file limit.',
     keywords: ['word to pdf', 'docx to pdf', 'convert word to pdf', 'doc to pdf', 'word converter'],
     intro: 'PDF locks a document to the layout the author intended. FileForge converts Word DOC and DOCX files through a secure HTTPS conversion service, preserving fonts, spacing and images as closely as the format allows. FileForge does not retain your file after conversion.',
     steps: [
@@ -513,9 +517,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'pdf-to-word': {
     title: 'PDF to Word Converter — Editable DOCX Free',
-    h1: 'Convert PDF to Editable Word DOCX',
+    h1: 'PDF to Word Converter — Editable DOCX',
     primaryKeyword: 'pdf to word',
-    description: 'Turn PDF documents into editable Word files online. Text, tables and images are converted to DOCX over a secure connection — no signup.',
+    description: 'PDF to Word conversion into an editable DOCX file. Text, tables and images are converted over a secure connection — no signup.',
     keywords: ['pdf to word', 'pdf to docx', 'convert pdf to word', 'pdf to doc', 'editable pdf'],
     intro: 'FileForge converts PDFs into editable DOCX files so you can reuse text, update forms and revise reports. The conversion runs through a secure HTTPS service, and FileForge does not keep your document after the job completes.',
     steps: [
@@ -569,9 +573,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'ppt-to-pdf': {
     title: 'PPT to PDF Converter — Free & Secure',
-    h1: 'Convert PowerPoint PPT or PPTX to PDF',
+    h1: 'PPT to PDF Converter — Slides to Pages',
     primaryKeyword: 'ppt to pdf',
-    description: 'Convert PowerPoint presentations to PDF with slide layouts and graphics intact. Secure HTTPS processing, no signup and a 50MB limit.',
+    description: 'PPT to PDF conversion with slide layouts and graphics intact. Secure processing, no signup and a 50MB limit.',
     keywords: ['ppt to pdf', 'pptx to pdf', 'convert powerpoint to pdf', 'slides to pdf', 'presentation to pdf'],
     intro: 'FileForge converts PPT and PPTX presentations to PDF over a secure connection, turning each slide into a page. Layouts, images and graphics are preserved so the deck looks the same on any device.',
     steps: [
@@ -597,9 +601,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'txt-to-pdf': {
     title: 'Text to PDF Converter — Free & Private',
-    h1: 'Convert Plain Text Files to PDF in Your Browser',
+    h1: 'Text to PDF Converter — Plain TXT in Your Browser',
     primaryKeyword: 'text to pdf',
-    description: 'Turn a TXT file into a clean PDF with automatic page breaks. Conversion happens locally in your browser — no upload, signup or watermark.',
+    description: 'Text to PDF conversion for plain TXT files with automatic page breaks. Runs locally in your browser — no upload or watermark.',
     keywords: ['text to pdf', 'txt to pdf', 'convert text to pdf', 'plain text to pdf', 'text file converter'],
     intro: 'FileForge turns plain text into a readable PDF using jsPDF, directly in your browser. Long files are split across pages automatically, and the text never leaves your device.',
     steps: [
@@ -625,9 +629,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'mp4-to-webm': {
     title: 'MP4 to WebM Converter — Free, In Your Browser',
-    h1: 'Convert MP4 Video to WebM for the Web',
+    h1: 'MP4 to WebM Converter — Video for the Web',
     primaryKeyword: 'mp4 to webm',
-    description: 'Convert MP4 to WebM with FFmpeg in your browser. Smaller, web-friendly video with no upload — the engine is cached after first use.',
+    description: 'MP4 to WebM conversion with FFmpeg in your browser. Smaller, web-friendly video with no upload; the engine is cached after first use.',
     keywords: ['mp4 to webm', 'convert mp4 to webm', 'video to webm', 'webm converter', 'web video'],
     intro: 'WebM is built for web streaming and is often smaller than the equivalent MP4. FileForge converts your video locally with FFmpeg WebAssembly, so the file is never uploaded. The first conversion downloads the engine once and then caches it.',
     steps: [
@@ -653,9 +657,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'webm-to-mp4': {
     title: 'WebM to MP4 Converter — Free & Compatible',
-    h1: 'Convert WebM Video to Widely Compatible MP4',
+    h1: 'WebM to MP4 Converter — Widely Compatible Video',
     primaryKeyword: 'webm to mp4',
-    description: 'Convert WebM to MP4 (H.264) in your browser for phones, social platforms and editors. No upload, no watermark and no install.',
+    description: 'WebM to MP4 conversion in your browser for phones, social platforms and editors. No upload, no watermark and no install.',
     keywords: ['webm to mp4', 'convert webm to mp4', 'video to mp4', 'mp4 converter', 'webm video'],
     intro: 'WebM is efficient but not accepted everywhere. FileForge re-encodes it as MP4 with H.264 using FFmpeg inside your browser, producing a file that phones, social networks and video editors will open. Your video is never uploaded.',
     steps: [
@@ -681,9 +685,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'avi-to-mp4': {
     title: 'AVI to MP4 Converter — Free & Easy',
-    h1: 'Convert Legacy AVI Video to Modern MP4',
+    h1: 'AVI to MP4 Converter — Legacy Video to Modern',
     primaryKeyword: 'avi to mp4',
-    description: 'Convert AVI files to MP4 with H.264 in your browser. Better compression and wider compatibility, with no upload or software install.',
+    description: 'AVI to MP4 conversion with H.264 in your browser. Better compression and wider compatibility, with no upload or software install.',
     keywords: ['avi to mp4', 'convert avi to mp4', 'video converter', 'avi converter', 'mp4 video'],
     intro: 'AVI is an old container that produces large files and plays poorly on phones. FileForge converts it to MP4 with FFmpeg running locally in your browser, so the source video stays on your device throughout the process.',
     steps: [
@@ -709,9 +713,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'mov-to-mp4': {
     title: 'MOV to MP4 Converter — Free & Compatible',
-    h1: 'Convert Apple MOV Files to MP4 Online',
+    h1: 'MOV to MP4 Converter — Apple Video Online',
     primaryKeyword: 'mov to mp4',
-    description: 'Convert QuickTime MOV videos to MP4 in your browser for Windows, Android and social platforms. No upload, no watermark.',
+    description: 'MOV to MP4 conversion in your browser for Windows, Android and social platforms. No upload, no watermark and no install.',
     keywords: ['mov to mp4', 'convert mov to mp4', 'quicktime to mp4', 'iphone video to mp4', 'video converter'],
     intro: 'MOV is the format many cameras and iPhones produce, but it is not universally supported. FileForge converts MOV to MP4 with FFmpeg in your browser, keeping the picture quality while making the file far easier to share.',
     steps: [
@@ -737,9 +741,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'mkv-to-webm': {
     title: 'MKV to WebM Converter — Free & Private',
-    h1: 'Convert MKV Videos to WebM for Streaming',
+    h1: 'MKV to WebM Converter — Video for Streaming',
     primaryKeyword: 'mkv to webm',
-    description: 'Convert Matroska MKV files to WebM in your browser for web streaming. Private, local conversion with no upload or watermark.',
+    description: 'MKV to WebM conversion in your browser for web streaming. Private, local conversion with no upload or watermark.',
     keywords: ['mkv to webm', 'convert mkv to webm', 'matroska to webm', 'video to webm', 'webm converter'],
     intro: 'MKV is a flexible container for large video files, but browsers do not play it natively. FileForge converts MKV to WebM locally with FFmpeg, producing a file suited to HTML5 video and web streaming without uploading anything.',
     steps: [
@@ -765,9 +769,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'mp3-to-wav': {
     title: 'MP3 to WAV Converter — Free & Secure',
-    h1: 'Convert MP3 Audio to Uncompressed WAV',
+    h1: 'MP3 to WAV Converter — Uncompressed Audio',
     primaryKeyword: 'mp3 to wav',
-    description: 'Convert compressed MP3 files to WAV for editing and mastering. Secure HTTPS conversion, no signup and a 50MB file limit.',
+    description: 'MP3 to WAV conversion for editing and mastering. Secure HTTPS processing, no signup and a 50MB file limit.',
     keywords: ['mp3 to wav', 'convert mp3 to wav', 'wav converter', 'uncompressed audio', 'audio converter'],
     intro: 'WAV stores uncompressed audio, which is what editors and audio tools prefer. FileForge converts MP3 to WAV over a secure connection, giving you a file that can be edited without adding another lossy compression step. FileForge does not retain the audio after conversion.',
     steps: [
@@ -793,9 +797,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'wav-to-mp3': {
     title: 'WAV to MP3 Converter — Free & Secure',
-    h1: 'Convert WAV Audio to Compact MP3',
+    h1: 'WAV to MP3 Converter — Compact Audio',
     primaryKeyword: 'wav to mp3',
-    description: 'Convert uncompressed WAV files to MP3 for sharing and storage. Secure HTTPS conversion, no signup and a 50MB file limit.',
+    description: 'WAV to MP3 conversion for sharing and storage. Secure HTTPS processing, no signup and a 50MB file limit.',
     keywords: ['wav to mp3', 'convert wav to mp3', 'mp3 converter', 'audio compressor', 'audio converter'],
     intro: 'WAV sounds excellent but creates very large files. FileForge converts WAV recordings to MP3 over a secure connection, producing a compact file that plays on nearly every device. FileForge does not store your audio after conversion.',
     steps: [
@@ -821,9 +825,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'm4a-to-mp3': {
     title: 'M4A to MP3 Converter — Free & Fast',
-    h1: 'Convert Apple M4A Audio to MP3',
+    h1: 'M4A to MP3 Converter — Apple Audio to MP3',
     primaryKeyword: 'm4a to mp3',
-    description: 'Convert M4A files to MP3 for any device, car stereo or music app. Secure conversion, no signup and no watermark.',
+    description: 'M4A to MP3 conversion for any device, car stereo or music app. Secure conversion, no signup and no watermark.',
     keywords: ['m4a to mp3', 'convert m4a to mp3', 'apple music to mp3', 'audio converter', 'iphone audio to mp3'],
     intro: 'M4A is the audio format used by Apple Music and many iPhone recordings. FileForge converts it to MP3 through a secure HTTPS service, so the file plays in cars, older players and apps that do not read M4A. Nothing is retained by FileForge after the job.',
     steps: [
@@ -849,9 +853,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'mp3-to-aac': {
     title: 'MP3 to AAC Converter — Free & Secure',
-    h1: 'Convert MP3 Audio to AAC',
+    h1: 'MP3 to AAC Converter — Streaming Audio',
     primaryKeyword: 'mp3 to aac',
-    description: 'Convert MP3 files to AAC for Apple Music, YouTube and streaming. Secure conversion, no signup and a 50MB file limit.',
+    description: 'MP3 to AAC conversion for Apple Music, YouTube and streaming. Secure processing, no signup and a 50MB file limit.',
     keywords: ['mp3 to aac', 'convert mp3 to aac', 'aac converter', 'audio to aac', 'itunes audio'],
     intro: 'AAC is the standard codec for Apple Music, YouTube and many streaming services. FileForge converts MP3 to AAC over a secure connection, giving you a file that fits those workflows. FileForge does not store audio after conversion.',
     steps: [
@@ -877,9 +881,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'mp3-to-ogg': {
     title: 'MP3 to OGG Converter — Free & Open',
-    h1: 'Convert MP3 to Open OGG Vorbis Audio',
+    h1: 'MP3 to OGG Converter — Open Vorbis Audio',
     primaryKeyword: 'mp3 to ogg',
-    description: 'Convert MP3 to OGG Vorbis for open-source players and games. Secure HTTPS conversion, no signup and a 50MB file limit.',
+    description: 'MP3 to OGG conversion for open-source players and games. Secure HTTPS processing, no signup and a 50MB file limit.',
     keywords: ['mp3 to ogg', 'convert mp3 to ogg', 'ogg converter', 'vorbis audio', 'open audio format'],
     intro: 'OGG Vorbis is an open, patent-free audio format used by many games and open-source players. FileForge converts MP3 to OGG over a secure connection, without storing your audio after the conversion completes.',
     steps: [
@@ -905,9 +909,9 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 
   'mp4-to-mp3': {
     title: 'Video to MP3 Converter — Free & Fast',
-    h1: 'Extract MP3 Audio From Any Video',
+    h1: 'Video to MP3 Converter — Extract Audio From Any Video',
     primaryKeyword: 'video to mp3',
-    description: 'Extract audio from MP4, AVI, MOV, MKV or WebM and save it as MP3. Secure conversion, no signup and a 50MB file limit.',
+    description: 'Video to MP3 extraction from MP4, AVI, MOV, MKV or WebM. Secure conversion, no signup and a 50MB file limit.',
     keywords: ['video to mp3', 'extract audio from video', 'mp4 to mp3', 'video audio extractor', 'mp3 extractor'],
     intro: 'FileForge extracts the soundtrack from your video and saves it as an MP3 file. It accepts MP4, AVI, MOV, MKV and WebM inputs and processes them through a secure HTTPS conversion service. FileForge does not retain the video or the audio after the job.',
     steps: [

@@ -1,33 +1,7 @@
-const DOC_CONVERTER_API = 'https://api.docconverter.pro/api/converter/convertdoc';
-const CLOUD_CONVERT_API = 'https://api.cloudconvert.com/v2/convert';
-
-export const API_CONFIG = {
-  docConverterPro: {
-    baseUrl: DOC_CONVERTER_API,
-    freeLimit: 1000,
-    rateLimit: 2,
-  },
-  cloudConvert: {
-    baseUrl: CLOUD_CONVERT_API,
-    freeMinutes: 25,
-  },
-};
+// Document/audio conversions use CloudConvert when CLOUDCONVERT_API_KEY is set,
+// otherwise the Convert.FAST free tier. See src/app/api/convert/*/route.ts.
 
 export const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
-export const FILE_DELETE_TIMEOUT = 10 * 60 * 1000; // 10 minutes
-
-export const ALLOWED_EXTENSIONS = {
-  image: ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg'],
-  document: ['doc', 'docx', 'txt', 'rtf', 'odt'],
-  pdf: ['pdf'],
-  video: ['mp4', 'avi', 'mov', 'mkv', 'webm'],
-  audio: ['mp3', 'wav', 'm4a', 'ogg', 'flac', 'aac'],
-};
-
-export function isAllowedFile(fileName: string, allowedTypes: string[]): boolean {
-  const ext = fileName.split('.').pop()?.toLowerCase() || '';
-  return allowedTypes.includes(ext);
-}
 
 export function validateFile(file: File, allowedTypes: string[]): { valid: boolean; error?: string } {
   if (file.size > MAX_FILE_SIZE) {

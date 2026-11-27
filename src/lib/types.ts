@@ -53,6 +53,8 @@ export interface ToolSeo {
   detail: { title: string; text: string };
   /** Explicit sibling links for pages in a cannibalisation cluster. */
   related?: string[];
+  /** Slug of the editorial guide that explains this format choice. */
+  learn?: string;
 }
 
 export interface Tool {

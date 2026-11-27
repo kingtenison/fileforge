@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import { getLearnArticle, LEARN_ARTICLES } from '@/lib/learn';
 import { getToolById, getToolSeo } from '@/lib/tools';
-import { CONTENT_UPDATED_AT, SITE_URL, siteUrl } from '@/lib/site';
+import { AUTHOR_NAME, AUTHOR_URL, SITE_URL, siteUrl } from '@/lib/site';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -51,10 +51,12 @@ export default async function LearnArticlePage({ params }: PageProps) {
         headline: article.title,
         description: article.description,
         url,
-        datePublished: CONTENT_UPDATED_AT,
-        dateModified: CONTENT_UPDATED_AT,
-        author: { '@type': 'Organization', name: 'FileForge', url: SITE_URL },
-        publisher: { '@type': 'Organization', name: 'FileForge', url: SITE_URL },
+        datePublished: article.publishedAt,
+        dateModified: article.modifiedAt,
+        author: { '@id': `${SITE_URL}#author` },
+        reviewedBy: { '@id': `${SITE_URL}#author` },
+        citation: article.sources.map((source) => source.url),
+        publisher: { '@type': 'Organization', '@id': `${SITE_URL}#organization` },
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       },
       {
@@ -98,8 +100,25 @@ export default async function LearnArticlePage({ params }: PageProps) {
           <header className="mb-10">
             <h1 className="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">{article.h1}</h1>
             <p className="text-gray-600 leading-relaxed text-sm md:text-base">{article.intro}</p>
-            <p className="text-xs text-gray-400 mt-4">Reviewed {CONTENT_UPDATED_AT} · FileForge editorial team</p>
+            <p className="text-xs text-gray-400 mt-4">
+              By <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer" className="text-cyan-700 hover:underline">{AUTHOR_NAME}</a>
+              {' · '}Published {article.publishedAt} · Updated {article.modifiedAt}
+            </p>
           </header>
+
+          <section className="mb-10 overflow-hidden rounded-xl border border-gray-200 bg-white">
+            <table className="w-full text-left text-xs md:text-sm">
+              <caption className="sr-only">{article.table.caption}</caption>
+              <thead className="bg-gray-50 text-gray-600">
+                <tr>{article.table.headers.map((h) => <th key={h} scope="col" className="px-4 py-3 font-heading font-semibold">{h}</th>)}</tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {article.table.rows.map((row) => (
+                  <tr key={row[0]}>{row.map((cell, i) => <td key={i} className="px-4 py-3 text-gray-600">{cell}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
 
           {article.sections.map((section) => (
             <section key={section.heading} className="mb-10">
@@ -114,6 +133,17 @@ export default async function LearnArticlePage({ params }: PageProps) {
               )}
             </section>
           ))}
+
+          <section className="mb-10" aria-labelledby="sources-heading">
+            <h2 id="sources-heading" className="font-heading font-semibold text-xl md:text-2xl text-gray-900 mb-4">Sources</h2>
+            <ul className="list-disc list-inside space-y-2 text-sm text-gray-600 bg-white rounded-xl border border-gray-200 p-5">
+              {article.sources.map((source) => (
+                <li key={source.url}>
+                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-cyan-700 hover:underline">{source.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <section className="mb-14" aria-labelledby="try-tools-heading">
             <h2 id="try-tools-heading" className="font-heading font-semibold text-xl md:text-2xl text-gray-900 mb-5">Try it yourself</h2>
@@ -136,6 +166,7 @@ export default async function LearnArticlePage({ params }: PageProps) {
             <Link href="/" className="hover:text-gray-800">All tools</Link>
             <Link href="/about" className="hover:text-gray-800">About</Link>
             <Link href="/privacy" className="hover:text-gray-800">Privacy</Link>
+            <Link href="/learn" className="hover:text-gray-800">All guides</Link>
           </nav>
           <p className="text-xs text-gray-400">© {new Date().getFullYear()} FileForge</p>
         </div>

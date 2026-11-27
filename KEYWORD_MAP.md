@@ -63,7 +63,8 @@ One page owns one primary query. Titles, H1s, internal-link anchors and `llms.tx
 
 - Last 3 months: 101 impressions, 3 clicks, 3% CTR, average position 60.3.
 - Last 16 months: 170 impressions, 4 clicks, 2.4% CTR, average position 68.9.
-- Pages with impressions (16 months): `/tools/excel-to-pdf` (156), homepage (14), `/about` (1). No page was ranking for another tool's query, so there is no cannibalisation to resolve yet.
+- Pages with impressions (16 months): `/tools/excel-to-pdf` (156), homepage (14), `/about` (1). Only 3 of 45 sitemap URLs were indexed at audit time; this is **insufficient data to conclude either cannibalisation or its absence**. Treat zero-impression pages as an acquisition/indexation problem.
 - Top queries for `/tools/excel-to-pdf` (16 months): "excel to pdf online" (19), "online xls to pdf" (19), "xls to pdf" (10), "convert excel to pdf online" (6), "convert xls to pdf" (5), "from xls to pdf" (5).
 - Action taken: the Excel page's title, H1, description, intro and FAQs now include the "online" and "xls to pdf" variants that Google is actually showing. Its assigned primary keyword stays "excel to pdf" — the variants are modifiers of the same intent, not a separate page.
-- `sitemap.xml` was submitted in Search Console; status: Success. Re-crawl will update the discovered-page count from the previously read 23.
+- All 33 H1s, titles and descriptions were then re-aligned to their assigned primary keyword. `scripts/verify-seo.mjs` now fails the build check on any mismatch: **33 pages checked, 0 failures**.
+- `sitemap.xml` was submitted in Search Console; status: Success. Indexation count depends on a future Google crawl, not on the submission acknowledgment.

@@ -7,6 +7,11 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://fileforge-
 export const SITE_NAME = 'FileForge';
 export const SITE_TAGLINE = 'Free Online File Converter';
 
+/** Named author supplied by the site owner; used for Person schema and bylines. */
+export const AUTHOR_NAME = 'Engineer Hansen Addy Joy';
+export const AUTHOR_TITLE = 'CEO, Odara Studios';
+export const AUTHOR_URL = 'https://odarastudios.vercel.app/';
+
 /** Date the editorial content was last materially updated (sitemap + JSON-LD). */
 export const CONTENT_UPDATED_AT = '2026-11-27';
 

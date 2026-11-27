@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL, lastModified: LAST_MODIFIED, changeFrequency: 'weekly', priority: 1 },
     ...hubPages,
     { url: siteUrl('/learn'), lastModified: LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.6 },
+    { url: siteUrl('/benchmarks'), lastModified: LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.6 },
     { url: siteUrl('/about'), lastModified: LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.5 },
     { url: siteUrl('/privacy'), lastModified: LAST_MODIFIED, changeFrequency: 'yearly', priority: 0.3 },
     ...toolPages,

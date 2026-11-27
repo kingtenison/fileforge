@@ -82,7 +82,7 @@ function ToolCard({ tool, index }: { tool: (typeof TOOLS)[number]; index: number
         </div>
       </div>
       <h3 className="font-heading font-semibold text-xs md:text-base mb-1.5 text-gray-800 group-hover:text-gray-900 transition-colors">{tool.name}</h3>
-      <p className="hidden lg:block text-xs md:text-sm text-gray-400 group-hover:text-gray-500 transition-colors leading-relaxed">{tool.description}</p>
+      <p className="text-[11px] md:text-sm text-gray-400 group-hover:text-gray-500 transition-colors leading-relaxed">{tool.description}</p>
       <div className="absolute bottom-4 right-4 w-7 h-7 rounded-lg items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1 hidden md:flex"
         style={{ background: `linear-gradient(135deg, ${c.primary}20, ${c.primary}08)`, color: c.primary }}
         aria-hidden="true">
@@ -210,10 +210,10 @@ export default function Home() {
           <nav className="flex items-center gap-4 md:gap-7 text-xs md:text-sm" aria-label="Main navigation">
             <Link href="/tools/image" className="text-gray-500 hover:text-gray-800 transition-colors font-medium">Images</Link>
             <Link href="/tools/pdf" className="text-gray-500 hover:text-gray-800 transition-colors font-medium">PDF</Link>
-            <Link href="/tools/document" className="text-gray-500 hover:text-gray-800 transition-colors font-medium hidden sm:block">Documents</Link>
-            <Link href="/tools/video" className="text-gray-500 hover:text-gray-800 transition-colors font-medium hidden md:block">Video</Link>
-            <Link href="/tools/audio" className="text-gray-500 hover:text-gray-800 transition-colors font-medium hidden md:block">Audio</Link>
-            <Link href="#faq" className="text-gray-500 hover:text-gray-800 transition-colors font-medium hidden lg:block">FAQ</Link>
+            <Link href="/tools/document" className="text-gray-500 hover:text-gray-800 transition-colors font-medium">Documents</Link>
+            <Link href="/tools/video" className="text-gray-500 hover:text-gray-800 transition-colors font-medium">Video</Link>
+            <Link href="/tools/audio" className="text-gray-500 hover:text-gray-800 transition-colors font-medium">Audio</Link>
+            <Link href="#faq" className="text-gray-500 hover:text-gray-800 transition-colors font-medium">FAQ</Link>
           </nav>
         </div>
       </header>
@@ -374,7 +374,8 @@ export default function Home() {
             <nav className="flex flex-wrap items-center justify-center gap-4 md:gap-6 text-xs text-gray-500" aria-label="Footer navigation">
               <Link href="/about" className="hover:text-gray-800">About</Link>
               <Link href="/privacy" className="hover:text-gray-800">Privacy</Link>
-              <Link href="/learn/webp-vs-jpg" className="hover:text-gray-800">Guides</Link>
+              <Link href="/learn" className="hover:text-gray-800">Guides</Link>
+              <Link href="/benchmarks" className="hover:text-gray-800">Benchmark</Link>
               <Link href="#faq" className="hover:text-gray-800">FAQ</Link>
             </nav>
             <div className="text-center md:text-right">

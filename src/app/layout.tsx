@@ -5,7 +5,7 @@ import { Outfit, Syne } from 'next/font/google';
 import './globals.css';
 import CursorGlow from '@/components/CursorGlow';
 import JsonLd from '@/components/JsonLd';
-import { SITE_NAME, SITE_TAGLINE, SITE_URL, siteUrl } from '@/lib/site';
+import { AUTHOR_NAME, AUTHOR_TITLE, AUTHOR_URL, SITE_NAME, SITE_TAGLINE, SITE_URL, siteUrl } from '@/lib/site';
 import { TOOLS } from '@/lib/tools';
 
 const syne = Syne({ subsets: ['latin'], variable: '--font-syne', display: 'swap' });
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     'Word to PDF', 'Excel to PDF', 'image compressor', 'image resize',
     'background remover', 'video to MP3', 'M4A to MP3', 'free online tools',
   ],
-  authors: [{ name: SITE_NAME }],
-  creator: SITE_NAME,
+  authors: [{ name: AUTHOR_NAME, url: AUTHOR_URL }],
+  creator: AUTHOR_NAME,
   publisher: SITE_NAME,
   formatDetection: { email: false, address: false, telephone: false },
   icons: { icon: '/favicon.svg' },
@@ -88,15 +88,15 @@ const websiteSchema = {
   inLanguage: 'en-US',
 };
 
-const softwareSchema = {
+const personSchema = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: SITE_NAME,
-  applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Any (web browser)',
-  url: SITE_URL,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  description: `${SITE_TAGLINE} with ${TOOLS.length} browser-based and API-powered conversion tools.`,
+  '@type': 'Person',
+  '@id': `${SITE_URL}#author`,
+  name: AUTHOR_NAME,
+  jobTitle: AUTHOR_TITLE,
+  url: AUTHOR_URL,
+  sameAs: [AUTHOR_URL],
+  worksFor: { '@id': `${SITE_URL}#organization` },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -116,7 +116,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
-        <JsonLd data={softwareSchema} />
+        <JsonLd data={personSchema} />
         <CursorGlow />
         {children}
         <Analytics />

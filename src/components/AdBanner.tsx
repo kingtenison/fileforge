@@ -14,6 +14,7 @@ export default function AdBanner() {
           className="w-full"
           style={{ height: '90px', maxWidth: '728px' }}
           frameBorder="0"
+          loading="lazy"
           scrolling="no"
           title="Advertisement"
         />

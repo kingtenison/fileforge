@@ -29,12 +29,12 @@ export default function PrivacyPage() {
       <main className="max-w-3xl mx-auto px-4 md:px-6 py-8 md:py-14 relative">
         <article className="prose prose-gray max-w-none">
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Privacy Policy</h1>
-          <p className="text-xs text-gray-400 mb-10">Last updated: 24 November 2026</p>
+          <p className="text-xs text-gray-400 mb-10">Last updated: {CONTENT_UPDATED_AT}</p>
 
           <section className="mb-9">
             <h2 className="font-heading font-semibold text-xl text-gray-800 mb-3">The short version</h2>
             <p className="text-gray-600 leading-relaxed">
-              FileForge does not ask you to create an account and does not keep copies of your files. Image, PDF, text and video conversions run locally in your browser (video uses an FFmpeg engine downloaded on first use). Document and audio conversions are sent over HTTPS to a conversion provider and are not stored by FileForge after the response is returned.
+              FileForge does not ask you to create an account and does not keep copies of your files. Image, PDF, text and video conversions run locally in your browser (video uses an FFmpeg engine downloaded on first use). Document and audio conversions are sent over HTTPS to Convert.FAST, or to CloudConvert when a CloudConvert key is configured. FileForge does not store the file after the response is returned; the provider's own retention terms apply to the transfer.
             </p>
           </section>
 
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
               Browser-based tools — including image conversion, image compression, image resize, background removal, image to PDF, PDF to image, merge PDF, split PDF, compress PDF and text to PDF — use browser APIs such as Canvas, PDF.js and pdf-lib. The file bytes stay on your device and are never transmitted to our server.
             </p>
             <p className="text-gray-600 leading-relaxed">
-              Word, Excel, PowerPoint, PDF-to-Word and audio conversions require a server-side conversion service. Your file is uploaded over HTTPS, processed, and returned to your browser. FileForge does not persist the file in its own database or storage. Video conversions run locally with FFmpeg WASM and are never uploaded.
+              Word, Excel, PowerPoint, PDF-to-Word and audio conversions require a server-side conversion service: Convert.FAST by default, or CloudConvert when configured. Your file is uploaded over HTTPS, processed, and returned to your browser. FileForge does not persist the file in its own database or storage. Video conversions run locally with FFmpeg WASM and are never uploaded.
             </p>
           </section>
 

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { getToolById, getToolSeo, getRelatedTools, isClientSide, TOOLS } from '@/lib/tools';
 import { CONTENT_UPDATED_AT, siteUrl } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
+import { getLearnArticle } from '@/lib/learn';
 import ToolPageClient from './ToolPageClient';
 
 interface PageProps {
@@ -26,18 +27,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: { absolute: seo.title },
     description: seo.description,
     keywords: seo.keywords,
-    alternates: { canonical: canonicalPath },
+    alternates: {
+      canonical: canonicalPath,
+      types: { 'text/markdown': `/tools/${tool.id}/page.md` },
+    },
     openGraph: {
       title: seo.title,
       description: seo.description,
       url,
       type: 'website',
       siteName: 'FileForge',
+      images: [{
+        url: `/tools/${tool.id}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: `${tool.name} — ${tool.inputFormats.map((f) => f.toUpperCase()).join(' or ')} to ${tool.outputFormat.toUpperCase()}`,
+      }],
     },
     twitter: {
       card: 'summary_large_image',
       title: seo.title,
       description: seo.description,
+      images: [`/tools/${tool.id}/opengraph-image`],
     },
   };
 }
@@ -72,13 +83,14 @@ export default async function ToolPage({ params }: PageProps) {
         browserRequirements: 'Requires JavaScript. Works in modern browsers.',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         featureList: [tool.description, ...seo.benefits.map((b) => b.title)],
-        producer: { '@type': 'Organization', name: 'FileForge', url: siteUrl() },
+        producer: { '@id': `${siteUrl()}#organization` },
+        author: { '@id': `${siteUrl()}#author` },
+        datePublished: CONTENT_UPDATED_AT,
       },
       {
         '@type': 'HowTo',
-        name: `How to ${tool.name}`,
+        name: `How to convert ${tool.inputFormats.map((f) => f.toUpperCase()).join(' or ')} to ${tool.outputFormat.toUpperCase()}`,
         description: seo.intro,
-        totalTime: 'PT1M',
         step: seo.steps.map((step, index) => ({
           '@type': 'HowToStep',
           position: index + 1,
@@ -149,7 +161,20 @@ export default async function ToolPage({ params }: PageProps) {
             </div>
           </header>
 
-          <ToolPageClient tool={tool} />
+          <section className="mb-8 overflow-hidden rounded-xl border border-gray-200 bg-white">
+            <h2 className="sr-only">Tool specifications</h2>
+            <table className="w-full text-left text-xs md:text-sm">
+              <caption className="sr-only">At a glance: {tool.name}</caption>
+              <tbody className="divide-y divide-gray-100">
+                <tr><th scope="row" className="px-4 py-2 font-medium text-gray-700 w-32">Accepts</th><td className="px-4 py-2 text-gray-600">{tool.inputFormats.map((f) => `.${f}`).join(', ')}</td></tr>
+                <tr><th scope="row" className="px-4 py-2 font-medium text-gray-700">Outputs</th><td className="px-4 py-2 text-gray-600">.{tool.outputFormat}</td></tr>
+                <tr><th scope="row" className="px-4 py-2 font-medium text-gray-700">Processing</th><td className="px-4 py-2 text-gray-600">{local ? 'In your browser' : 'Over HTTPS via conversion provider'}</td></tr>
+                <tr><th scope="row" className="px-4 py-2 font-medium text-gray-700">File limit</th><td className="px-4 py-2 text-gray-600">50MB per file</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <ToolPageClient tool={tool} description={seo.description} />
 
           <section className="mt-14" aria-labelledby="how-to-heading">
             <h2 id="how-to-heading" className="font-heading font-semibold text-xl md:text-2xl text-gray-900 mb-5">
@@ -196,6 +221,14 @@ export default async function ToolPage({ params }: PageProps) {
             <p className="text-sm md:text-base text-gray-600 leading-relaxed bg-white rounded-xl border border-gray-200 p-5">
               {seo.detail.text}
             </p>
+            {seo.learn && (
+              <p className="mt-4 text-sm">
+                Further reading:{' '}
+                <Link href={`/learn/${seo.learn}`} className="text-cyan-700 hover:underline">
+                  {getLearnArticle(seo.learn)?.title || 'format guide'}
+                </Link>
+              </p>
+            )}
           </section>
 
           <section className="mt-14" id="faq" aria-labelledby="faq-heading">
@@ -224,7 +257,7 @@ export default async function ToolPage({ params }: PageProps) {
               {related.map((t) => (
                 <Link key={t.id} href={`/tools/${t.id}`} className="rounded-xl bg-white border border-gray-200 p-4 hover:border-cyan-300 transition-colors shadow-sm">
                   <div className="font-medium text-sm text-gray-800">{t.name}</div>
-                  <div className="text-xs text-cyan-700 mt-1">Convert {getToolSeo(t).primaryKeyword}</div>
+                  <div className="text-xs text-cyan-700 mt-1">{t.name} — {t.inputFormats[0].toUpperCase()} → {t.outputFormat.toUpperCase()}</div>
                 </Link>
               ))}
             </div>
@@ -239,6 +272,7 @@ export default async function ToolPage({ params }: PageProps) {
             <Link href="/" className="hover:text-gray-800">All tools</Link>
             <Link href="/about" className="hover:text-gray-800">About</Link>
             <Link href="/privacy" className="hover:text-gray-800">Privacy</Link>
+            <Link href="/learn" className="hover:text-gray-800">Guides</Link>
           </nav>
           <div className="text-center md:text-right">
             <p className="text-xs text-gray-400">© {new Date().getFullYear()} FileForge</p>

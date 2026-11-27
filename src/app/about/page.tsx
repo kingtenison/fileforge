@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import JsonLd from '@/components/JsonLd';
 import { TOOLS } from '@/lib/tools';
-import { CONTENT_UPDATED_AT, siteUrl } from '@/lib/site';
+import { AUTHOR_NAME, AUTHOR_TITLE, AUTHOR_URL, CONTENT_UPDATED_AT, siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: { absolute: 'About FileForge — Our Team & Testing Approach' },
@@ -93,9 +93,10 @@ export default function AboutPage() {
               <section className="mb-10">
                 <h2 className="font-heading font-semibold text-xl text-gray-800 mb-3">Privacy First</h2>
                 <p className="text-gray-500 leading-relaxed">
-                  Your privacy is our priority. All image conversions happen entirely in your browser using client-side JavaScript —
-                  your files are never uploaded to any server. For document, video, and audio conversions, we use enterprise-grade
-                  secure APIs that automatically delete your files after processing. We never store, read, or share your files.
+                  Image, PDF, text and video conversions run entirely in your browser — those files are never uploaded. Word, Excel,
+                  PowerPoint and audio conversions are sent over HTTPS to a third-party conversion provider because faithful document
+                  rendering needs a server. FileForge does not retain your files after the response is returned; the provider's own
+                  retention terms apply to the transfer. See our privacy policy for details.
                 </p>
               </section>
 
@@ -149,10 +150,9 @@ export default function AboutPage() {
               <section className="mb-10">
                 <h2 className="font-heading font-semibold text-xl text-gray-800 mb-3">How we test our tools</h2>
                 <p className="text-gray-500 leading-relaxed mb-3">
-                  Every converter is exercised end to end in a real browser before it is published. The repository includes automated
-                  browser suites for the Canvas and PDF tools, the background remover, the API-backed document and audio tools, and
-                  the FFmpeg video converters. We check that a representative file converts and downloads correctly, and we re-run the
-                  suites after changing a conversion engine.
+                  Automated browser suites cover the Canvas and PDF tools, the background remover, the audio tools and the FFmpeg video
+                  converters end to end. Document conversion has been verified for DOCX↔PDF; Excel and PowerPoint go through the same
+                  provider path and are not yet covered by a dedicated fixture. We re-run the suites after changing a conversion engine.
                 </p>
                 <p className="text-gray-500 leading-relaxed">
                   Our format guides are written from the same hands-on checks and describe what the tools actually accept and output.
@@ -166,6 +166,26 @@ export default function AboutPage() {
                   This site is maintained by the FileForge team. Tool descriptions, FAQs and guides are reviewed together with the
                   conversion code so the wording matches the current implementation. Content was last reviewed on {CONTENT_UPDATED_AT}.
                   If you find an inaccuracy, email us at the address below and we will correct it.
+                </p>
+              </section>
+
+              <section className="mb-10">
+                <h2 className="font-heading font-semibold text-xl text-gray-800 mb-3">Corrections</h2>
+                <p className="text-gray-500 leading-relaxed">
+                  If a claim on this site is inaccurate, email support@fileforge.app with the page URL and the correction. We update the
+                  affected page, its structured data and the sitemap date, and note material corrections in this section.
+                </p>
+              </section>
+
+              <section className="mb-10">
+                <h2 className="font-heading font-semibold text-xl text-gray-800 mb-3">Author and reviewer</h2>
+                <p className="text-gray-500 leading-relaxed">
+                  Tool descriptions and guides on this site are written and reviewed by {AUTHOR_NAME}, {AUTHOR_TITLE.toLowerCase()}.
+                  The same review covers accuracy, privacy wording and the claims made about each conversion. You can read more about
+                  the reviewer at{' '}
+                  <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer" className="text-cyan-600 hover:underline">
+                    Odara Studios
+                  </a>.
                 </p>
               </section>
 

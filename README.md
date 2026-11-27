@@ -43,17 +43,19 @@ node scripts/test-video.mjs        # FFmpeg video converters
 - See `SEO_AEO_AUDIT.md` for the audit and `KEYWORD_MAP.md` for the one-keyword-per-page map.
 - Every tool has hand-written copy in `src/lib/tool-seo.ts` — unique title, H1, intro, steps, benefits, FAQs, format notes and sibling links. There is no shared FAQ block between tool pages.
 - Category hubs live at `/tools/image`, `/tools/pdf`, `/tools/document`, `/tools/video` and `/tools/audio`.
-- Educational guides live at `/learn` and link into the relevant tools.
-- Each tool gets its own generated social image at `/tools/<id>/opengraph-image`.
-- `public/llms.txt` lists tools, hubs and guides for LLM crawlers.
+- Educational guides live at `/learn` and link into the relevant tools; measured format data lives at `/benchmarks`.
+- Each tool has a machine-readable `/tools/<id>/page.md` version and its own generated social image at `/tools/<id>/opengraph-image`.
+- `/llms.txt` is generated from the tool registry and lists tools, hubs, guides and markdown versions for LLM crawlers.
+- Guides and tool pages carry a named author and cited primary sources.
 - Canonical URLs, Open Graph and the sitemap use `NEXT_PUBLIC_SITE_URL` (set it in production if the domain changes).
 
 ### Useful SEO scripts
 
 ```bash
-node scripts/verify-seo.mjs                 # titles, H1s, canonicals, OG images on a local build
+node scripts/verify-seo.mjs                 # fails if any tool page misses its keyword/markdown/OG alt
 node scripts/audit-content-uniqueness.mjs   # flags duplicate FAQ sets and over-long titles
 node scripts/measure-cwv.mjs /              # local FCP/LCP/CLS lab check (needs Chrome + running server)
+node scripts/benchmark-formats.mjs          # regenerate the published PNG/JPG/WebP size benchmark
 npm run indexnow                            # submit the live sitemap to Bing IndexNow (needs INDEXNOW_KEY)
 ```
 
