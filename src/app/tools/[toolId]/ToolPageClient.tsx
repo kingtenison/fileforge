@@ -210,8 +210,6 @@ export default function ToolPageClient({ tool, description }: { tool: Tool; desc
         </div>
       </div>
 
-      <AdBanner />
-
       {status === 'idle' && (
         <div className="mb-6">
           <FileUploader
@@ -293,6 +291,9 @@ export default function ToolPageClient({ tool, description }: { tool: Tool; desc
           </button>
         </div>
       )}
+
+      {/* Single ad, below the converter so the tool itself stays first. */}
+      <AdBanner />
     </>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
 import { Outfit, Syne } from 'next/font/google';
 import './globals.css';
@@ -103,14 +102,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${syne.variable} ${outfit.variable}`}>
       <head>
-        <Script
-          src="https://pl29108204.profitablecpmratenetwork.com/32/fc/de/32fcde0219dfe1139b9e8dc5f18dadb9.js"
-          strategy="lazyOnload"
-        />
-        <Script
-          src="https://pl29108206.profitablecpmratenetwork.com/0e/e5/9f/0ee59fa065a40934a5cc3ba7d7d6d2ae.js"
-          strategy="lazyOnload"
-        />
         <meta name="google-site-verification" content="CxIVpjfT7x3AdeJ4Cp-Xn13Q5BI8dUnilbrD48ocbnU" />
       </head>
       <body>
